@@ -12,7 +12,8 @@ about it*.
 | Claim | Status |
 |---|---|
 | Gortex indexes a physis repo cleanly | ✅ `gortex track` + daemon: physis-next (9,027 files) indexed **fresh** at the exact git head |
-| Both speak Cypher | ⏳ gortex `export . --format cypher` attempted; omo became unresponsive mid-export (its known load pattern). Pending re-run. Physis's side is shipped (`export-relate`, verified in Relate v1.5.0). |
+| Both speak Cypher | ✅ verified end-to-end: gortex export (needs `--kinds` — the unfiltered export exceeds the daemon's tool deadline on a degraded store) loaded beside the physis world export into ONE Relate store; cross-graph query joins the two views of the same file |
+| Side-by-side Cypher query | ✅ `MATCH (g:GortexNode) WHERE g:File MATCH (p:FILE) WHERE g.file_path = ("physis-evidence-src/" + p.label)` → 54/54 files joined; one row = gortex's language/lines + physis's evidence_seqs/seq span |
 | Fair-play arm B | ✅ tried: `--entry-point` on the correct file returned the **byte-identical wrong briefing** (0 mentions of the target file) — the entry point does not anchor task-mode ranking. Recorded in the arm-0 receipt, not over-read. |
 | Side-by-side Cypher query | ⏳ pending the gortex export |
 
@@ -77,6 +78,23 @@ four statements cites its source."
 
 Neither engine grants the other write authority. The log is the only write
 surface, and it is append-only.
+
+## Export findings (recorded honestly, v0.64.12)
+
+- **Cross-repo leakage**: `gortex export .` on repo X emitted nodes from
+  every tracked repo (`repo_prefix: 'Agora'` rows in the physis-evidence
+  export; 109k nodes for a ~15-file repo). Mitigation: filter by
+  `workspace_id` at load time (359 nodes) — but the default is leaky.
+- **Malformed XML**: the GraphML export carries raw control bytes AND
+  unescaped `<` from C++ template names (`HcmTile<BM, 128>`) AND raw
+  shell-escaped `\"` inside attribute values — invalid XML 1.0 in three
+  distinct ways. The bridge repairs all three and counts every fix
+  (1,756 escapes on the real export).
+- **Deadline behavior**: the unfiltered export fails with a ~59s tool
+  deadline; `--kinds function,file` completes. The filtered Cypher is
+  still 355 MB.
+- Bridge on the real export: 109,032 nodes + 839,152 edges → 948,184
+  observations.
 
 ## The bridge — shipped
 

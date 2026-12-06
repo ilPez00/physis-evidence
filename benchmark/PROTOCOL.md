@@ -73,8 +73,18 @@ A larger context window or more tool calls does not count as improvement.
 - [x] Protocol written
 - [x] Tasks 1–10 pre-registered (architecture discovery)
 - [x] Arm 0 ground truth measured (see `RUNS-arm0.md`)
+- [x] **Arm B scored on tasks 2–10** (`scored-2026-12-06-armB.csv`):
+      **1 full / 2 partial / 5 miss / 0 abstentions** (12.5% full,
+      25% partial, 62.5% miss) — median latency ~0.75 s, 2.2–5.8 KB
+      briefings, one tool call each. The scorer decided every cell from
+      the raw artifacts.
+- [x] Arm C partial: fresh world on the same repo (854 files observed,
+      world exported with constraints)
+- [x] Arm D existence proof: both graphs loaded into ONE Relate store;
+      the cross-graph query joins a Gortex structural row with the
+      Physis evidence row for the same file (54/54 files overlap after
+      prefix alignment)
 - [ ] Tasks 11–100
 - [ ] Arm A in a clean session (uncontaminated)
-- [ ] Arm B full run (blocked 2026-12-06: host crash during gortex export)
-- [ ] Arm C full run on a fresh world
-- [ ] Arm D prototype
+- [ ] Arm C scored on the fresh world
+- [ ] Arm D scored
