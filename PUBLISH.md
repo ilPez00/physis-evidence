@@ -11,14 +11,17 @@ cd ../physis-config && cargo publish --allow-dirty   # kernel must be live first
 cd ../physis-store && cargo publish --allow-dirty
 ```
 
-Notes:
+Verified on 2026-12-06 (dry runs, no token):
+
+- ORDER MATTERS: kernel → config → store. `physis-store`'s dry run fails
+  with "no matching package named physis-config" until config v1.9.0 is
+  LIVE on crates.io — the registry check runs against the real index.
+- kernel + config dry-run clean right now.
 - `physis-kernel` already exists on crates.io at 1.8.3 (pointing at
   physis-next); this bundle publishes 1.9.0 of the same name — the owner
   owns the name.
 - `physis-store` and `physis-config` are unused names; first publish
   claims them.
-- The kernel's crates.io dependency graph: store depends on kernel +
-  config by crates.io version once published (the path deps are
-  workspace-only and cargo publish resolves them to the version being
-  published).
-- Dry-run first: `cargo publish --dry-run --allow-dirty` per crate.
+- After all three are live, the crates.io pages render this repo's README
+  (via the `readme` field) — the Gortex comparison ships on the package
+  page automatically.
