@@ -1,0 +1,9 @@
+task,arm,accuracy,abstention,latency_s,bytes,tool_calls,cites_sources
+10,D,full,True,0.802783744,981,2,False
+2,D,miss,True,2.083448828,969,2,False
+3,D,miss,True,0.398983099,985,2,False
+5,D,miss,True,0.792198153,967,2,False
+6,D,miss,True,0.791268063,971,2,False
+7,D,miss,True,0.68674428,961,2,False
+8,D,miss,True,0.883484367,969,2,False
+9,D,miss,True,0.897835863,967,2,False
