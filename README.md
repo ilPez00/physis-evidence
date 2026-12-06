@@ -133,3 +133,11 @@ this is it.**
 - Star the repo if honest provenance for agents is your problem too —
   the roadmap (benchmark protocol, integration recipes, more of the
   engine open-sourcing over time) is tracked in the issues.
+
+## Integrating with Gortex
+
+See [INTEGRATION.md](INTEGRATION.md) — the four seams (provenance,
+retrieval, query, workflow), the security matrix, and what is verified so
+far. Short version: Gortex knows what the code *is*; this knows what anyone
+*claimed, observed, or verified* about it. They compose; they do not
+compete.

@@ -1,0 +1,87 @@
+# Integrating Gortex with physis — the recipe
+
+Status: design + partially verified. Gortex (v0.64.12) is a code-intelligence
+engine: it parses a repo into a structural graph (symbols, files, relations,
+communities) and serves targeted context to coding agents over MCP. Physis is
+the evidence layer. They are complementary by construction — Gortex knows
+*what the code is*, Physis knows *what anyone claimed, observed, or verified
+about it*.
+
+## Verified so far
+
+| Claim | Status |
+|---|---|
+| Gortex indexes a physis repo cleanly | ✅ `gortex track` + daemon: physis-next (9,027 files) indexed **fresh** at the exact git head |
+| Both speak Cypher | ⏳ gortex `export . --format cypher` attempted; omo became unresponsive mid-export (its known load pattern). Pending re-run. Physis's side is shipped (`export-relate`, verified in Relate v1.5.0). |
+| Fair-play arm B | ✅ tried: `--entry-point` on the correct file returned the **byte-identical wrong briefing** (0 mentions of the target file) — the entry point does not anchor task-mode ranking. Recorded in the arm-0 receipt, not over-read. |
+| Side-by-side Cypher query | ⏳ pending the gortex export |
+
+## The four integration seams
+
+### 1. Gortex indexes; Physis records (the provenance seam)
+
+Every Gortex-derived relation becomes an observation in the physis log:
+
+```
+subject: rel|CALLS|file:a.rs::f|file:b.rs::g
+source:  gortex:0.64.12
+body:    gortex index rev b42ae74c5
+props:   kind=derived, tool=gortex.find_callers
+```
+
+The win: when the code changes (new revision), the derived claims don't
+silently rot — they are tied to the index revision, and a re-index appends
+*new* observations while the old ones stay readable as history. Staleness
+becomes a queryable fact, not an ambient assumption.
+
+### 2. Context with citations (the retrieval seam)
+
+Pipeline: Gortex narrows *which code matters* (fast, structural, lexical) →
+Physis compiles the context packet *with evidence spans* through its
+admission boundary. The agent receives: "these are the relevant symbols
+(Gortex, seq N) AND here is what has been claimed/verified about them
+(Physis, seqs M1..Mk), and here is what remains UNVERIFIABLE."
+
+### 3. One graph, two projections (the query seam)
+
+Both engines export Cypher. In Relate (or Neo4j), load both:
+
+- physis: `world.cypher` — entities, typed relations, evidence spans,
+  per-label uniqueness constraints.
+- gortex: `graph.cypher` — symbols, calls, containment.
+
+Cross-graph edges connect them (`(:Symbol {name})-[:DESCRIBES]->(:Entity)`),
+so one query traverses "the code as it is" and "the claims about the code"
+with provenance from both sides.
+
+### 4. Blast radius vs blast evidence (the workflow seam)
+
+Gortex `prs` maps what a PR *touches* (structural impact). Physis records
+what was *predicted, measured, and verified* about the change (receipts).
+Together: the review surface shows structural reach AND the evidence
+history — "the author changed three files; the structure says five callers;
+the tests established one; the reviewer found the rest; every one of those
+four statements cites its source."
+
+## Security / isolation (from the benchmark protocol)
+
+| Operation | Default permission |
+|---|---|
+| Gortex indexing | read |
+| Physis observation | read |
+| Context compilation | read |
+| Evidence comparison | read |
+| Speculative edits | isolated simulation |
+| Actual edits | explicit approval |
+| Test execution | controlled execution |
+
+Neither engine grants the other write authority. The log is the only write
+surface, and it is append-only.
+
+## Next
+
+1. Re-run the gortex Cypher export when omo recovers; load beside
+   `world.cypher` in Relate; run one cross-graph query and record it.
+2. Implement seam 1 as a small bridge tool (`physis ingest-gortex`) —
+   gortex JSON export → physis observations with `source: gortex:<ver>`.
+3. Add both to the four-arm benchmark as arm D (combined).
