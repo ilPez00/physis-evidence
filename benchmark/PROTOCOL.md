@@ -86,5 +86,6 @@ A larger context window or more tool calls does not count as improvement.
       prefix alignment)
 - [ ] Tasks 11–100
 - [ ] Arm A in a clean session (uncontaminated)
-- [ ] Arm C scored on the fresh world
+- [x] Arm C first run recorded + CORRECTED: pipeline 0/6 (search abstains), context-step oracle bound 4/6 — the question→object step is the actionable gap
+- [ ] Arm C scored after search earns the question→object step
 - [ ] Arm D scored

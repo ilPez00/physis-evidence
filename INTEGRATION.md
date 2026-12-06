@@ -114,3 +114,12 @@ protocol, pre-registered task sheets, scorer, run discipline.
 2. Run the bridge on a real gortex GraphML export (format-identical test
    passed on a standard sample; the real file is the remaining check).
 3. Arm D scoring in the benchmark.
+
+## Benchmark-correction note (2026-12-06)
+
+The arm-C run exposed the question→object step as the pipeline's weak
+link: BM25 search abstained on all six architecture-discovery questions.
+The context step (handed the object) is fast and honest. The integration
+seam with Gortex is therefore also the fix: Gortex's structural index is
+exactly the question→object mapper the pipeline needs — which is arm D's
+real hypothesis, now with a measured reason to exist.
