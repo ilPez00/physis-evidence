@@ -114,6 +114,15 @@ Concrete integration:
    about it — the receipt demo ("an AI said it was covered; the tests said
    otherwise; the log kept both").
 
+## The four-arm benchmark
+
+[benchmark/PROTOCOL.md](benchmark/PROTOCOL.md) pre-registers the comparison
+harness: four arms (bare LLM / Gortex / Physis / combined), 100 tasks in
+five categories, ten metrics with **abstention scored positively**, and
+five pre-registered failure conditions. Ground truth is committed before
+any engine run; the scorer (`benchmark/score.py`) never sees how a result
+was produced. First measured data point in `benchmark/RUNS-arm0.md`.
+
 ## What this bundle deliberately does NOT include
 
 The larger engine (private) adds: classification, coherence checking,

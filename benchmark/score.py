@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Score benchmark runs against pre-registered ground truth.
+
+Reads run artifacts (runs/<date>-arm<X>-task<NN>.md) and a task sheet with
+ground truth, emits the metric sheet. The scorer never sees the run
+command — only outputs and ground truth — so scoring cannot be tuned to
+how a result was produced.
+
+Usage:
+  python3 score.py --tasks tasks/architecture-discovery-01-10.md \\
+      --runs runs/ --arm B --out scored-2026-12-06-armB.csv
+
+The task sheet's ground-truth column is parsed by file/symbol marker: each
+task row's truth names the file path(s) that count as a hit. Runs declare
+which task they answer via a `Task:` header line.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import re
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+
+@dataclass
+class Task:
+    task_id: int
+    question: str
+    truth_paths: list[str] = field(default_factory=list)
+
+
+@dataclass
+class Run:
+    task_id: int
+    arm: str
+    latency_s: float | None
+    bytes_out: int | None
+    tool_calls: int
+    body: str
+    abstains: bool
+
+
+def parse_tasks(path: Path) -> list[Task]:
+    """Extract tasks from a pre-registered sheet.
+
+    The sheet is a markdown table: | # | Task | Ground truth |. Truth
+    paths are code-quoted paths (backticked) inside the ground-truth cell.
+    """
+    tasks: list[Task] = []
+    for line in path.read_text().splitlines():
+        if not line.strip().startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) < 3 or not cells[0].strip().isdigit():
+            continue
+        tid = int(cells[0])
+        truth = re.findall(r"`([^`]+)`", cells[2])
+        # keep only tokens that look like repo paths
+        truth = [t for t in truth if "/" in t or t.endswith(".rs") or t.endswith(".py")]
+        tasks.append(Task(task_id=tid, question=cells[1], truth_paths=truth))
+    return tasks
+
+
+def parse_run(path: Path, arm: str) -> Run | None:
+    text = path.read_text()
+    m = re.search(r"Task:\s*(\d+)", text)
+    if not m:
+        return None
+    tid = int(m.group(1))
+    lat = re.search(r"latency[=: ]+([0-9.]+)", text)
+    size = re.search(r"bytes[=: ]+(\d+)", text)
+    calls = re.search(r"tool_calls[=: ]+(\d+)", text)
+    abstain_markers = (
+        "UNVERIFIABLE",
+        "absence of evidence",
+        "no confident match",
+        "UNKNOWN",
+        "none recorded",
+    )
+    # An honest abstention is the engine SAYING it cannot answer, not an
+    # empty file. Empty output is an invalid run, not abstention.
+    abstains = any(m in text for m in abstain_markers) and len(text) > 50
+    return Run(
+        task_id=tid,
+        arm=arm,
+        latency_s=float(lat.group(1)) if lat else None,
+        bytes_out=int(size.group(1)) if size else len(text),
+        tool_calls=int(calls.group(1)) if calls else 1,
+        body=text,
+        abstains=abstains,
+    )
+
+
+def score(run: Run, task: Task) -> dict:
+    hit_full = any(p in run.body for p in task.truth_paths)
+    # partial: the crate name or file stem appears without the full path
+    partial = False
+    if not hit_full:
+        for p in task.truth_paths:
+            stem = Path(p).stem
+            crate = p.split("/")[1] if "/" in p else ""
+            if (stem in run.body and stem != "") or (crate and crate in run.body):
+                partial = True
+                break
+    return {
+        "task": task.task_id,
+        "arm": run.arm,
+        "accuracy": "full" if hit_full else ("partial" if partial else "miss"),
+        "abstention": run.abstains,
+        "latency_s": run.latency_s,
+        "bytes": run.bytes_out,
+        "tool_calls": run.tool_calls,
+        # failure condition 4: does the answer cite sources/seqs?
+        "cites_sources": bool(re.search(r"seq|#\d|source:", run.body)),
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tasks", required=True)
+    ap.add_argument("--runs", required=True)
+    ap.add_argument("--arm", default="B")
+    ap.add_argument("--out", default="scored.csv")
+    args = ap.parse_args()
+
+    tasks = {t.task_id: t for t in parse_tasks(Path(args.tasks))}
+    if not tasks:
+        print("no tasks parsed — check the sheet format", file=sys.stderr)
+        return 2
+    rows = []
+    for run_path in sorted(Path(args.runs).glob("*.md")):
+        run = parse_run(run_path, args.arm)
+        if run and run.task_id in tasks:
+            rows.append(score(run, tasks[run.task_id]))
+    if not rows:
+        print("no runs matched the task sheet", file=sys.stderr)
+        return 2
+    with open(args.out, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    full = sum(1 for r in rows if r["accuracy"] == "full")
+    partial = sum(1 for r in rows if r["accuracy"] == "partial")
+    abstain = sum(1 for r in rows if r["abstention"])
+    print(
+        f"{len(rows)} runs scored: full={full} partial={partial} "
+        f"miss={len(rows) - full - partial} abstained={abstain} -> {args.out}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
