@@ -1,9 +1,13 @@
 [package]
 name = "physis-config"
-version = "0.1.0"
+version = "1.9.0"
 edition = "2021"
 license = "Apache-2.0"
 description = "Single source of truth for physis-next runtime knobs (PH-024 step 1 transplant)."
+
+keywords = ["evidence", "audit", "provenance", "event-sourcing", "agents"]
+categories = ["database-implementations", "development-tools"]
+repository = "https://github.com/ilPez00/physis-evidence"
 
 [dependencies]
 serde = { workspace = true }

@@ -21,7 +21,8 @@ both the claim and its correction remain in the log
 ```
 
 ```sh
-cargo run -p physis-store --example provenance
+cargo run -p physis-store --example provenance   # the mechanics
+cargo run -p physis-store --example why          # the whole story: two agents disagree
 ```
 
 ## Quickstart
@@ -140,7 +141,7 @@ this is it.**
 
 ## Status
 
-- 172 tests green, clippy-clean, Apache-2.0.
+- 172 tests green; two runnable examples (`provenance`, `why`); publish-ready for crates.io (see PUBLISH.md — publishing needs the owner's API token), clippy-clean, Apache-2.0.
 - Used in production by the author's own agents (the private engine's
   entire world model runs on these two crates).
 - Star the repo if honest provenance for agents is your problem too —
