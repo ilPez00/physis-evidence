@@ -123,6 +123,10 @@ five pre-registered failure conditions. Ground truth is committed before
 any engine run; the scorer (`benchmark/score.py`) never sees how a result
 was produced. First measured data point in `benchmark/RUNS-arm0.md`.
 
+**The bridge is shipped**: `tools/gortex_graphml_to_physis.py` turns a
+Gortex GraphML export into evidence-log observations with the index
+revision pinned on every row — staleness becomes a queryable fact.
+
 ## What this bundle deliberately does NOT include
 
 The larger engine (private) adds: classification, coherence checking,

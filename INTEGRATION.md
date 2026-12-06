@@ -78,10 +78,21 @@ four statements cites its source."
 Neither engine grants the other write authority. The log is the only write
 surface, and it is append-only.
 
+## The bridge — shipped
+
+`tools/gortex_graphml_to_physis.py` implements seam 1 against the standard
+GraphML export (`gortex export <repo> --format graphml`): every node and
+edge becomes an observation with `source: gortex`, `produced_by:
+gortex:<version>` and `index_rev` pinned, seq left for the store to assign.
+Re-importing a fresh index appends; the old rows remain as history. The
+four-arm benchmark harness (`benchmark/`) is open-sourced alongside it:
+protocol, pre-registered task sheets, scorer, run discipline.
+
 ## Next
 
 1. Re-run the gortex Cypher export when omo recovers; load beside
-   `world.cypher` in Relate; run one cross-graph query and record it.
-2. Implement seam 1 as a small bridge tool (`physis ingest-gortex`) —
-   gortex JSON export → physis observations with `source: gortex:<ver>`.
-3. Add both to the four-arm benchmark as arm D (combined).
+   `world.cypher` in Relate; one cross-graph query as the arm-D existence
+   proof.
+2. Run the bridge on a real gortex GraphML export (format-identical test
+   passed on a standard sample; the real file is the remaining check).
+3. Arm D scoring in the benchmark.
