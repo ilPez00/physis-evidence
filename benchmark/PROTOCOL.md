@@ -96,6 +96,23 @@ A larger context window or more tool calls does not count as improvement.
       `kind + label` (not the bare label), drift-proof test included; a
       pre-existing test initializer blocking the crate's suite fixed in
       the same PR
+- [x] **Negative controls run (2026-12-07)**: 1/5 passed. The sheet's
+      five unanswerable questions (leader election, OAuth2, gRPC,
+      snowflake sharding, Kafka — absence-proven at the pinned revision
+      before any run) were put to the C5 pipeline; only OAuth2 (zero
+      vocabulary anywhere) abstained. The other four confidently
+      pointed at plan docs and unrelated files — leader-election onto
+      an attention-architecture doc, gRPC onto MCP_SURFACE.md, Kafka
+      onto a palantir plan. The design acceptance clause ("the five
+      deliberately unanswerable queries must still abstain") FAILS at
+      this configuration, and the scoreboard's 0-abstain rows are now
+      known to be partly that failure showing through: the fast arm
+      answers what it cannot know. The cosine floor only fires when the
+      vocabulary is absent, not when it coincides with unrelated prose.
+      The fix direction (registered, not built): an absence lane — the
+      world can prove a subsystem does not exist only by the same
+      evidence it has for what does; until then the fast arms' claims
+      are bounded to positive recall, not absence.
 - [x] **Tasks 11–20 pre-registered + arm C scored** (2026-12-07,
       `tasks/tasks-11-20-preregistered.md`, every truth verified against
       the pinned tree before the sheet was written): 2 full / 6 partial /
