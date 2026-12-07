@@ -40,3 +40,23 @@ denotation-freedom of packets. Timeouts/invalid replies →
 INVALID counted. n=9, denominators always. Model version is
 whatever the endpoint serves at run time (recorded); results
 bind to that serving, not to a frozen artifact.
+
+## Amendment 8 2026-12-07 (dated, before repeat/presentation runs)
+
+Two registered follow-ups from the first execution:
+
+1. **A-repeat baseline (sampling floor).** The saved named (A)
+   packets are re-asked twice more (same model serving, same
+   prompt). A-A agreement (repeat1 vs original A, repeat2 vs
+   original A) measures pure sampling variance on identical
+   input. Interpretation rule fixed in advance: B-A agreement
+   (4/9) is attributable to renaming only insofar as it falls
+   below the A-A floor.
+2. **Presentation variant B2.** Same opaque (B) packet content,
+   deterministically restructured: each assembled candidate line
+   `[kind] <id>: <rest>` is reformatted as an OBJECT/KIND/EVIDENCE
+   block (header tokens OBJECT/KIND only; content unchanged).
+   H1 bar unchanged (≥7/9 mapped agreement vs original A);
+   control = kind-shuffled inverse as before. Exploratory
+   question registered: does explicit structure presentation
+   recover choices that raw opaque packets lose?
