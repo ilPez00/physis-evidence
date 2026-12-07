@@ -124,11 +124,17 @@ def parse_run(path: Path, arm: str) -> Run | None:
     if "--- search:" in text:
         answer = text.split("--- search:", 1)[1].split("\n--- ", 1)[0]
     abstains = any(m in answer for m in abstain_markers) and len(answer) > 50
+    # Engine abstention phrase alignment (2026-12-07): the absence
+    # lane / empty-result render is a single `no match for "<q>"`
+    # line. That IS the engine abstaining; count it as such (the
+    # marker heuristic above remains for prose abstentions).
+    if answer.strip().startswith("no match for"):
+        abstains = True
     # Object credit inputs: the acted-on objects (search top hit and
     # the context step's target), parsed from the artifact itself.
     top_hit = None
     search_lines = [ln for ln in answer.splitlines() if ln.strip()]
-    if search_lines:
+    if search_lines and not search_lines[0].startswith("no match for"):
         parts = search_lines[0].split()
         if len(parts) >= 2:
             top_hit = parts[1]

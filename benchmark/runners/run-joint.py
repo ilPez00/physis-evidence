@@ -65,7 +65,9 @@ def run_one(binary: str, world: str, outdir: Path, tid: int, question: str) -> s
         return "INVALID"
     lines = [ln for ln in search_out.strip().splitlines() if ln.strip()]
     top_hit = None
-    if lines:
+    # Engine abstention renders as a single `no match for "<q>"` line
+    # (absence lane / empty result): never parse that as a hit id.
+    if lines and not lines[0].startswith("no match for"):
         parts = lines[0].split()
         if len(parts) >= 2:
             top_hit = parts[1]
