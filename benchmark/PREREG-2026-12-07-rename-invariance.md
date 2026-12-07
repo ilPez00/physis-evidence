@@ -112,3 +112,19 @@ analyzer normalizes `doc:`→`document:` for comparison. Worlds
 rebuilt, B/C rerun under amendment-2 conditions; A baseline
 (laneoff2-named) reused. Run-2 artifacts are retained on the
 runner host as invalid-control evidence, not scored.
+
+## Amendment 4 2026-12-07 (dated, before v3 rerun)
+
+Run 3 (doc: fix applied) still leaked: B and C mapped tops were
+identical on 8/9 tasks with real symbol ids surviving — snapshot
+derivation re-reads denotations from the copied `scan-index.json`
+(file paths) regardless of the rewritten observations log.
+Fix registered before rerun: renamed copies drop
+`scan-index.json` (snapshot caches already dropped), forcing
+derivation from rewritten observations only. `blobs/` stays
+(content-addressed file bodies; if derivation still leaks
+through blobs, the verdict records the instrument limit rather
+than iterating further). H1 measured on this v3 rerun is the
+registered result; runs 1–3 remain on record as instrument
+findings (absence-lane surface, doc: coverage, derivation
+auxiliaries — each a located naming-dependency channel).

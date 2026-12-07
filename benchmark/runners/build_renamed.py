@@ -126,6 +126,12 @@ def main() -> int:
     # Snapshot caches must re-derive from the rewritten log.
     for cache in out_store.glob("*snapshot*cache*"):
         cache.unlink()
+    # scan-index carries denotations (file paths) the snapshot
+    # derivation re-reads; dropping it forces derivation from the
+    # rewritten observations alone (amendment 4, measured leak).
+    scan_index = out_store / "scan-index.json"
+    if scan_index.exists():
+        scan_index.unlink()
     with open(out_store / "observations.jsonl", "w") as fh:
         for obs in observations:
             obs = dict(obs)
