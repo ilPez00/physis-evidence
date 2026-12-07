@@ -131,6 +131,20 @@ A larger context window or more tool calls does not count as improvement.
       **4 full / 3 partial / 2 miss / 0 abstain — no regression**, and
       task 7 (the arc's origin) scores full with the right file as
       top-1. The design acceptance clause now passes on both sides.
+
+- [x] **The synonym cost repaired (2026-12-07, PRs #570/#572)**: the
+      lane's vocabulary check now tolerates the surface forms a writer
+      legitimately varies — morphological stems (locks/locking/retired →
+      lock/retire, with silent-e repairs) and a ONE-DIRECTIONAL prefix
+      family (the question's token may extend a code word: oauth2 ⊃
+      oauth, embeddings ⊃ embed; a code word extending the question's
+      token is NOT evidence — measured when `electric` claimed `elect`
+      and `leases` claimed `lease`, re-opening control 101; the first
+      tolerance was reverted-and-fixed in one session). Verified both
+      ways after the fix: controls still 5/5 abstain; a synonym-phrased
+      real question ("which part hands out sequence numbers...") passes
+      the gate. True synonyms the code never uses still abstain — the
+      contract, unchanged.
 - [x] **Tasks 11–20 pre-registered + arm C scored** (2026-12-07,
       `tasks/tasks-11-20-preregistered.md`, every truth verified against
       the pinned tree before the sheet was written): 2 full / 6 partial /
