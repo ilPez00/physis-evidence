@@ -133,6 +133,12 @@ A larger context window or more tool calls does not count as improvement.
       implementation itself), 4 full / 3 partial / 2 miss / 0 abstain.
       The cost: ~43 s/task (1024-dim over ~135k cached vectors) and one
       ~2 h resumable cache sweep per model.
+- [x] **G3 verdict (2026-12-07)**: independent re-score of C2/C4/C5
+      verified byte-identical; latency-unit scorer fix applied
+      (CSV diffs latency-only). Arm C meets the ≥4-full design bar
+      on the 9-task sheet with mxbai-embed-large; negative controls
+      unverified (no control rows in the sheet) and arm D re-score
+      still open. See [`G3-VERDICT-2026-12-07.md`](G3-VERDICT-2026-12-07.md).
 - [ ] Arm D re-scored with a semantic mapper
 - [ ] Arm A on the full task set
 
