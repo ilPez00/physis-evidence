@@ -156,3 +156,21 @@ semantic ON (`mxbai-embed-large`, bare name). H1 bar unchanged
 body fulls. Analysis reuses `analyze_deriv.py` (same handle
 maps as amendment 5). Claim scope: semantic+lexical funnel
 ranking under identity renaming; model-side still separate.
+
+## Amendment 7 2026-12-07 (dated, before rerun)
+
+Mitigation for the amendment-6 channel, shipped as physis-next
+PR #579: identity-free semantic composition. `Snapshot.opaque_ids`
+(handle -> original) + `original_id` resolver adopted at all three
+identity-parse sites (file-text symbol grouping, doc-body leg
+filter, containing-file lift). Named-mode embedded texts are
+byte-identical by construction (resolver = identity when the map
+is empty), so A is rerun with the fixed binary and MUST reproduce
+amendment-6 A tops (7/1/1 body); any A drift invalidates the
+comparison and is reported as such.
+
+Conditions identical to amendment 6 (A named rerun, B
+`PHYSIS_OPAQUE=1`, C `PHYSIS_OPAQUE=derange42`; lane off,
+semantic on, mxbai). H1 bar unchanged (≥7/9 vs A, shuffled
+control ≤2/9); H2 vs A body fulls. Analysis: `analyze_deriv.py`;
+scoring: body + object + exact-token as before.
