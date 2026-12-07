@@ -69,7 +69,7 @@ def parse_run(path: Path, arm: str) -> Run | None:
     if not m:
         return None
     tid = int(m.group(1))
-    lat = re.search(r"latency[=: ]+([0-9.]+)", text)
+    lat = re.search(r"latency[=: ]+([0-9.]+)\s*(ms|s)?", text)
     size = re.search(r"bytes[=: ]+(\d+)", text)
     calls = re.search(r"tool_calls[=: ]+(\d+)", text)
     abstain_markers = (
@@ -95,7 +95,11 @@ def parse_run(path: Path, arm: str) -> Run | None:
     return Run(
         task_id=tid,
         arm=arm,
-        latency_s=float(lat.group(1)) if lat else None,
+        latency_s=(
+            float(lat.group(1)) * (0.001 if lat.group(2) == "ms" else 1.0)
+            if lat
+            else None
+        ),
         bytes_out=int(size.group(1)) if size else len(text),
         tool_calls=int(calls.group(1)) if calls else 1,
         body=text,
