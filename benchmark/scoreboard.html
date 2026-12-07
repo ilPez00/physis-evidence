@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physis — the four-arm benchmark (pre-registered, mechanically scored)</title>
+<style>
+  :root{--bg:#0b0e14;--panel:#121826;--ink:#dce3f2;--dim:#8a94a8;--acc:#5eead4;--acc2:#f0abfc;--bad:#f87171;--line:#24304a}
+  body{background:var(--bg);color:var(--ink);font:15px/1.55 ui-sans-serif,system-ui,sans-serif;margin:0;padding:32px 20px;max-width:980px;margin-inline:auto}
+  h1{font-size:28px;margin:0 0 6px} h2{font-size:20px;margin:36px 0 10px;color:var(--acc)} .sub{color:var(--dim);margin-bottom:24px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  th{color:var(--dim);text-align:left;border-bottom:1px solid var(--line);padding:7px 9px}
+  td{border-bottom:1px solid #1a2338;padding:7px 9px}
+  td.n{font-variant-numeric:tabular-nums;text-align:right}
+  .good{color:var(--acc)} .bad{color:var(--bad)} .mid{color:#fbbf24}
+  code{background:#0d1320;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px}
+  .quote{border-left:3px solid var(--acc2);padding:8px 14px;font-style:italic;background:#171126;border-radius:0 8px 8px 0;margin:10px 0;color:var(--ink)}
+  .src{color:var(--dim);font-size:12.5px;margin-top:28px}
+</style>
+</head>
+<body>
+<h1>Physis — the four-arm benchmark</h1>
+<div class="sub">Pre-registered ground truth · mechanical scorer · negative controls · failures published. Repo pinned, world rebuilt, every number below came from raw run artifacts on 2026-12-06/07.</div>
+
+<h2>The question we measured</h2>
+<div class="panel">On architecture-discovery questions over the same repository at the same revision — <i>"where is X implemented and what does it do?"</i> — which retrieval posture actually finds the right file? We ran four arms on identical tasks, scored every answer with a mechanical scorer against ground truth <b>written before any engine ran</b>.</div>
+
+<h2>Scoreboard — tasks 2–10 (the first sheet)</h2>
+<table>
+<tr><th>Arm</th><th>Full</th><th>Partial</th><th>Miss</th><th>Abstain</th><th>Speed</th></tr>
+<tr><td>A — LLM agent loop (clean sessions)</td><td class="n good">2/2</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">~5–9 min, dozens of calls</td></tr>
+<tr><td>B — structural code graph</td><td class="n">1</td><td class="n">2</td><td class="n bad">5</td><td class="n good">0</td><td class="n">~0.7 s, 1 call</td></tr>
+<tr><td><b>C — Physis pipeline</b> (mxbai + content world + weighted fusion + semantic lead + absence lane)</td><td class="n good"><b>4</b></td><td class="n">3</td><td class="n">2</td><td class="n good"><b>0</b></td><td class="n">~43 s, 2 calls</td></tr>
+<tr><td>D — structural + Physis combined</td><td class="n">1</td><td class="n">0</td><td class="n bad">7</td><td class="n">—</td><td class="n">~0.8 s, 2 calls</td></tr>
+</table>
+<div class="panel">Tasks 11–20 (second pre-registered sheet): <b>2 full / 6 partial / 2 miss / 0 abstain</b> — 18-task total: <b>6 full / 9 partial / 4 miss / 0 abstain</b>.</div>
+
+<h2>The negative controls — the part most benchmarks skip</h2>
+<div class="panel">Five questions about subsystems that <b>do not exist</b> in the repo (leader election, OAuth2, gRPC transport, snowflake-ID sharding, Kafka ingestion) — each absence <i>proven by grep before any run</i>. The only correct behaviour is abstention.</div>
+<table>
+<tr><th>Control run</th><th>Result</th></tr>
+<tr><td class="bad">First run (2026-12-07, two operators independently)</td><td class="bad">1/5 abstained — the pipeline confidently pointed at plan docs for four nonexistent subsystems</td></tr>
+<tr><td class="good">After the absence lane (same day)</td><td class="good">5/5 abstained — and the real-task scoreboard did not move</td></tr>
+</table>
+<div class="panel">The measured reason the first run failed is the interesting part: the embedding model scores absent subsystems <i>higher</i> (0.66–0.76) than real ones — no score threshold can separate them. What separates them is vocabulary: the code surface never uses the question's terms. The fix (an absence lane checking the question's plain-word tokens against the code surface before any lane runs) was measured, found to re-open a control through a prefix-collision bug (<code>electric</code> claiming <code>elect</code>), fixed again one direction stricter, and re-verified both ways. The cost is documented: a real question phrased with a synonym the code never uses abstains too.</div>
+
+<h2>What the scoreboard says honestly</h2>
+<div class="panel">
+The fast structural arms share one failure shape: lexically plausible, semantically wrong, never abstaining. The agent loop wins on accuracy and loses on cost by two orders of magnitude. Physis's pipeline is the fast arm that learned to say "I don't know" — and its remaining misses are named, not hidden: behavioural truths whose facts live in code bodies, and one genuine two-module ambiguity the sheet surfaced. This page is generated from the pre-registered record; the raw artifacts, the scorer, and every correction are in <code>benchmark/</code>.
+</div>
+
+<h2>How to reproduce</h2>
+<div class="panel"><code>benchmark/PROTOCOL.md</code> carries the protocol, the task sheets (ground truth written before any run), the runner conventions, the scorer (<code>score.py</code>), the scored CSVs, and the corrections log. Tasks 11–100 remain pre-registerable by anyone; the negative-controls sheet ships with its absence proofs.</div>
+
+<div class="src">Engine: Physis (Apache-2.0). Benchmark record: <code>github.com/ilPez00/physis-core/tree/main/benchmark</code>. Measured 2026-12-06/07 · world: 272,014 observations, 83,075 entities · embedder mxbai-embed-large via ollama · export-relate end-to-end verified: 272k observations → 71,673-node Relate graph in 78 s.</div>
+</body>
+</html>
