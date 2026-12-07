@@ -115,7 +115,13 @@ def main() -> int:
 
     out_store = dst / ".physis-next"
     if out_store.exists():
-        shutil.rmtree(out_store)
+        def _on_rm_error(fn, path, _exc):
+            import os
+
+            os.chmod(path, 0o700)
+            fn(path)
+
+        shutil.rmtree(out_store, onerror=_on_rm_error)
     shutil.copytree(store, out_store)
     # Snapshot caches must re-derive from the rewritten log.
     for cache in out_store.glob("*snapshot*cache*"):
