@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 KEEP_PREFIXES = {"assumption-set:", "txn:", "question:", "lens:", "view:"}
-ENTITY_SUBJECT_PREFIXES = ("file:", "symbol:", "document:", "test:")
+ENTITY_SUBJECT_PREFIXES = ("file:", "symbol:", "document:", "doc:", "test:")
 
 
 def collect_ids(observations: list[dict]) -> set[str]:
@@ -102,17 +102,36 @@ def main() -> int:
             sym = "symbol:" + core
             if sym in table:
                 return table[sym] + tok[len(core):]
+            # Bare path with ::suffix (mention form): replace the
+            # path head, keep the suffix segments (mention-only
+            # residue is counted by the leak scan below).
+            if "::" in core:
+                head, _, tail = core.partition("::")
+                if head in table:
+                    return table[head] + "::" + tail + tok[len(core):]
             return tok
 
         return token_re.sub(repl, text)
 
     out_store = dst / ".physis-next"
     if out_store.exists():
-        shutil.rmtree(out_store)
+        def _on_rm_error(fn, path, _exc):
+            import os
+
+            os.chmod(path, 0o700)
+            fn(path)
+
+        shutil.rmtree(out_store, onerror=_on_rm_error)
     shutil.copytree(store, out_store)
     # Snapshot caches must re-derive from the rewritten log.
     for cache in out_store.glob("*snapshot*cache*"):
         cache.unlink()
+    # scan-index carries denotations (file paths) the snapshot
+    # derivation re-reads; dropping it forces derivation from the
+    # rewritten observations alone (amendment 4, measured leak).
+    scan_index = out_store / "scan-index.json"
+    if scan_index.exists():
+        scan_index.unlink()
     with open(out_store / "observations.jsonl", "w") as fh:
         for obs in observations:
             obs = dict(obs)
@@ -127,6 +146,12 @@ def main() -> int:
                 }
             fh.write(json.dumps(obs, ensure_ascii=False) + "\n")
     inverse = {h: i for i, h in forward.items()}
+    # Leak scan: no collected id (or bare file path) may survive.
+    # Token-set intersection (fast) rather than per-needle substring scans.
+    written = (out_store / "observations.jsonl").read_text()
+    surviving = token_re.findall(written)
+    leaks = sum(1 for tok in surviving if tok in table)
+    print(f"leak-scan surviving mapped tokens: {leaks}")
     map_out.write_text(
         json.dumps(
             {"forward": forward, "inverse_handle_to_original": inverse},

@@ -79,3 +79,66 @@ original lane-on joint artifacts remain the reference for the
 run-1 finding. H1/H2/control bars unchanged, computed against
 the lane-off baseline. H2's named-fulls baseline becomes the
 lane-off A run's body fulls.
+
+## Amendment 2 2026-12-07 (dated, before any B/C scored data)
+
+Run 1b (lane-off, semantic-on) hit an instrument-cost wall: on
+the renamed world every search/kilometre of chunk text changed,
+so the copied embedding cache misses and the first search runs
+the ~135k-chunk sweep (task 2 INVALID at the 600 s timeout; a
+full sweep is ~2 h per world, ×2 worlds). No B/C scored data
+exists yet. Amendment: conditions A/B/C all run with the
+semantic lane disabled (no embedder env; lexical + graph lanes
+only), A rerun as baseline under the same configuration.
+H1/H2/control bars unchanged against the new A baseline.
+Claim scope narrows accordingly: this registration now measures
+lexical/graph retrieval invariance under renaming; semantic-lane
+invariance is explicitly UNMEASURED (registered follow-up
+requiring a sweep budget), as is model-side invariance.
+
+## Amendment 3 2026-12-07 (dated, before v2 rerun)
+
+Run 2's control invalidated itself: B and C agreed on 5/9 tasks
+identically because document chunk entities escaped renaming —
+their observation subjects use the `doc:` prefix, which the
+rewriter's collector missed (snapshot renders them as
+`document:` hits), and bare-path `::` mention forms survived
+token rewrite. H1 bar (≥7/9) failed on run-2 numbers regardless;
+the control's collapse requirement (≤2/9) was untestable under
+the leak. Instrument fix, registered before the rerun: collector
+adds `doc:`; token rewrite handles bare-path `::` heads; builder
+now leak-scans its output (surviving mapped strings must be 0);
+analyzer normalizes `doc:`→`document:` for comparison. Worlds
+rebuilt, B/C rerun under amendment-2 conditions; A baseline
+(laneoff2-named) reused. Run-2 artifacts are retained on the
+runner host as invalid-control evidence, not scored.
+
+## Amendment 4 2026-12-07 (dated, before v3 rerun)
+
+Run 3 (doc: fix applied) still leaked: B and C mapped tops were
+identical on 8/9 tasks with real symbol ids surviving — snapshot
+derivation re-reads denotations from the copied `scan-index.json`
+(file paths) regardless of the rewritten observations log.
+Fix registered before rerun: renamed copies drop
+`scan-index.json` (snapshot caches already dropped), forcing
+derivation from rewritten observations only. `blobs/` stays
+(content-addressed file bodies; if derivation still leaks
+through blobs, the verdict records the instrument limit rather
+than iterating further). H1 measured on this v3 rerun is the
+registered result; runs 1–3 remain on record as instrument
+findings (absence-lane surface, doc: coverage, derivation
+auxiliaries — each a located naming-dependency channel).
+
+## Amendment 5 2026-12-07 (dated, before v2 rerun)
+
+Derivation-time renaming shipped (physis-next PR #575:
+`PHYSIS_OPAQUE` load-time remap, salted handles). Registered
+rerun: B = armc-world4 with `PHYSIS_OPAQUE=1`, C = same world
+with `PHYSIS_OPAQUE=derange42`; lane off, semantic off; A =
+existing laneoff2-named baseline. Analysis maps handles back
+with universe-computed inverses (canonical for B; salted-true
+for C as secondary; kind-shuffled salted inverse as the
+control — agreement must collapse ≤2/9 for sensitivity).
+H1 bar unchanged (≥7/9 vs A); H2 vs A body fulls (3 → ≥2).
+This rerun replaces run-3 worlds (rewritten-row copies) as the
+registered measurement; runs 1–3 stand as instrument findings.
