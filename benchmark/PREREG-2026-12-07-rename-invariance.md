@@ -79,3 +79,19 @@ original lane-on joint artifacts remain the reference for the
 run-1 finding. H1/H2/control bars unchanged, computed against
 the lane-off baseline. H2's named-fulls baseline becomes the
 lane-off A run's body fulls.
+
+## Amendment 2 2026-12-07 (dated, before any B/C scored data)
+
+Run 1b (lane-off, semantic-on) hit an instrument-cost wall: on
+the renamed world every search/kilometre of chunk text changed,
+so the copied embedding cache misses and the first search runs
+the ~135k-chunk sweep (task 2 INVALID at the 600 s timeout; a
+full sweep is ~2 h per world, ×2 worlds). No B/C scored data
+exists yet. Amendment: conditions A/B/C all run with the
+semantic lane disabled (no embedder env; lexical + graph lanes
+only), A rerun as baseline under the same configuration.
+H1/H2/control bars unchanged against the new A baseline.
+Claim scope narrows accordingly: this registration now measures
+lexical/graph retrieval invariance under renaming; semantic-lane
+invariance is explicitly UNMEASURED (registered follow-up
+requiring a sweep budget), as is model-side invariance.
