@@ -13,9 +13,15 @@ Pinning: repo physis-next @ `b42ae74c5` (same as tasks 2–10); world
 `armc-world4 --content` on omo (the C5 world); binary
 `~/ff-bench/main5/physis` on omo, sha256
 `b1923b45f2579b375e2d4152f8ad6b66be24ff65f90da034c20364676bcd3cbf`;
-embedder `mxbai-embed-large:latest` via ollama
-(`PHYSIS_EMBEDDER=ollama PHYSIS_EMBED_MODEL=mxbai-embed-large:latest`)
+embedder `mxbai-embed-large` via ollama
+(`PHYSIS_EMBEDDER=ollama PHYSIS_EMBED_MODEL=mxbai-embed-large`)
 — the C5 configuration, so the result speaks to the C5 claim.
+Amendment 2026-12-07 (dated, before any scored run): the C5 lane's
+model string is the bare `mxbai-embed-large`; the `:latest` form
+misses the C5 embed-cache namespace entirely and starts a cold
+sweep (measured during config discovery: bare form = warm hit in
+45 s on task 101's question, `:latest` form still sweeping past
+100 s). No scored run had happened at amendment time.
 
 ## Absence proofs (at the pinned revision, before any run)
 
