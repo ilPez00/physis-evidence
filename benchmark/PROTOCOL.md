@@ -96,7 +96,15 @@ A larger context window or more tool calls does not count as improvement.
       `kind + label` (not the bare label), drift-proof test included; a
       pre-existing test initializer blocking the crate's suite fixed in
       the same PR
-- [ ] Tasks 11–100
+- [x] **Tasks 11–20 pre-registered + arm C scored** (2026-12-07,
+      `tasks/tasks-11-20-preregistered.md`, every truth verified against
+      the pinned tree before the sheet was written): 2 full / 6 partial /
+      2 miss / **0 abstain**, ~43–95 s, 2 calls. Combined with tasks
+      2–10 the 18-task run stands at **6 full / 9 partial / 4 miss /
+      0 abstain**. Notable: task 11 (blob caps) and task 19 (psychopomp)
+      landed on the exact file; task 18 missed on a genuine ambiguity —
+      two session-stamping sites exist (`log.rs::stamp_session` vs
+      `session_prefix.rs`) and the pipeline picked the other one.
 - [ ] Arm A in a clean session on more tasks (cost-bounded)
 - [x] **Arm C re-scored (2026-12-07)**: 2 full / 2 partial / 5 miss /
       0 abstentions. Three fixes landed between the runs: (1) the
