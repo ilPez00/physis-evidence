@@ -128,3 +128,17 @@ than iterating further). H1 measured on this v3 rerun is the
 registered result; runs 1–3 remain on record as instrument
 findings (absence-lane surface, doc: coverage, derivation
 auxiliaries — each a located naming-dependency channel).
+
+## Amendment 5 2026-12-07 (dated, before v2 rerun)
+
+Derivation-time renaming shipped (physis-next PR #575:
+`PHYSIS_OPAQUE` load-time remap, salted handles). Registered
+rerun: B = armc-world4 with `PHYSIS_OPAQUE=1`, C = same world
+with `PHYSIS_OPAQUE=derange42`; lane off, semantic off; A =
+existing laneoff2-named baseline. Analysis maps handles back
+with universe-computed inverses (canonical for B; salted-true
+for C as secondary; kind-shuffled salted inverse as the
+control — agreement must collapse ≤2/9 for sensitivity).
+H1 bar unchanged (≥7/9 vs A); H2 vs A body fulls (3 → ≥2).
+This rerun replaces run-3 worlds (rewritten-row copies) as the
+registered measurement; runs 1–3 stand as instrument findings.
