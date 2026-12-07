@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 KEEP_PREFIXES = {"assumption-set:", "txn:", "question:", "lens:", "view:"}
-ENTITY_SUBJECT_PREFIXES = ("file:", "symbol:", "document:", "test:")
+ENTITY_SUBJECT_PREFIXES = ("file:", "symbol:", "document:", "doc:", "test:")
 
 
 def collect_ids(observations: list[dict]) -> set[str]:
@@ -102,6 +102,13 @@ def main() -> int:
             sym = "symbol:" + core
             if sym in table:
                 return table[sym] + tok[len(core):]
+            # Bare path with ::suffix (mention form): replace the
+            # path head, keep the suffix segments (mention-only
+            # residue is counted by the leak scan below).
+            if "::" in core:
+                head, _, tail = core.partition("::")
+                if head in table:
+                    return table[head] + "::" + tail + tok[len(core):]
             return tok
 
         return token_re.sub(repl, text)
@@ -127,6 +134,10 @@ def main() -> int:
                 }
             fh.write(json.dumps(obs, ensure_ascii=False) + "\n")
     inverse = {h: i for i, h in forward.items()}
+    # Leak scan: no collected id (or bare file path) may survive.
+    written = (out_store / "observations.jsonl").read_text()
+    leaks = sum(1 for old in table if old in written)
+    print(f"leak-scan surviving mapped strings: {leaks}")
     map_out.write_text(
         json.dumps(
             {"forward": forward, "inverse_handle_to_original": inverse},

@@ -23,7 +23,12 @@ from pathlib import Path
 def top_hit(text: str) -> str | None:
     m = re.search(r"--- search:\n(\S+)\s+(\S+)", text)
     if m and not m.group(1).startswith("no"):
-        return m.group(2)
+        hit = m.group(2)
+        # Snapshot renders doc: subjects as document: hits; normalize
+        # so map-back comparisons are prefix-insensitive.
+        if hit.startswith("doc:"):
+            hit = "document:" + hit[len("doc:"):]
+        return hit
     return None
 
 

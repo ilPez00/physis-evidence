@@ -95,3 +95,20 @@ Claim scope narrows accordingly: this registration now measures
 lexical/graph retrieval invariance under renaming; semantic-lane
 invariance is explicitly UNMEASURED (registered follow-up
 requiring a sweep budget), as is model-side invariance.
+
+## Amendment 3 2026-12-07 (dated, before v2 rerun)
+
+Run 2's control invalidated itself: B and C agreed on 5/9 tasks
+identically because document chunk entities escaped renaming —
+their observation subjects use the `doc:` prefix, which the
+rewriter's collector missed (snapshot renders them as
+`document:` hits), and bare-path `::` mention forms survived
+token rewrite. H1 bar (≥7/9) failed on run-2 numbers regardless;
+the control's collapse requirement (≤2/9) was untestable under
+the leak. Instrument fix, registered before the rerun: collector
+adds `doc:`; token rewrite handles bare-path `::` heads; builder
+now leak-scans its output (surviving mapped strings must be 0);
+analyzer normalizes `doc:`→`document:` for comparison. Worlds
+rebuilt, B/C rerun under amendment-2 conditions; A baseline
+(laneoff2-named) reused. Run-2 artifacts are retained on the
+runner host as invalid-control evidence, not scored.
