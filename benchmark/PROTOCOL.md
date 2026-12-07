@@ -122,6 +122,17 @@ A larger context window or more tool calls does not count as improvement.
       above the actual behavior prose (0.60) for this question — the
       limit is the embedder/question shape, not the pipeline. The
       behaviour prose IS in the world and reachable; no abstentions.
+
+      **Then the embedder was swapped** (mxbai-embed-large, 1024-dim,
+      335M — one env var; the cache is model-namespaced so nothing
+      mixed): on the decisive pair the bigger model scores the behaviour
+      prose 0.60/0.63 ABOVE the retirement paperwork (nomic had the
+      paperwork at 0.72) — the honest gate passed before any sweep. The
+      re-run: task 3 lands on `symbol:physis-store/log.rs::
+      observation_lock` (exact), task 7 on `file:...memory.rs` (the
+      implementation itself), 4 full / 3 partial / 2 miss / 0 abstain.
+      The cost: ~43 s/task (1024-dim over ~135k cached vectors) and one
+      ~2 h resumable cache sweep per model.
 - [ ] Arm D re-scored with a semantic mapper
 - [ ] Arm A on the full task set
 
@@ -135,7 +146,8 @@ On architecture-discovery questions over the same repo and revision:
 | B — Gortex | 1/8 | 2 | 5 | **0** | ~0.7 s, 1 call |
 | C — Physis pipeline (old) | 0/6 | — | — | all abstained | ~3 s, 2 calls |
 | C — Physis pipeline (post-fix, 2026-12-07) | 2/9 | 2 | 5 | **0** | ~14.5 s, 2 calls |
-| C — +content world & weighted fusion (2026-12-07) | **3/9** | 2 | 4 | **0** | ~14.5 s, 2 calls |
+| C — +content world & weighted fusion (2026-12-07) | 3/9 | 2 | 4 | **0** | ~14.5 s, 2 calls |
+| C — +mxbai-embed-large (2026-12-07) | **4/9** | **3** | **2** | **0** | ~43 s, 2 calls |
 | D — Gortex+Physis | 1/8 | 0 | 7 | (mapper-inherited) | ~0.8 s, 2 calls |
 
 The only arm that finds the right file is the full agent loop. The fast
