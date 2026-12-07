@@ -1,6 +1,6 @@
 # physis-evidence — the evidence log that never rewrites history
 
-> **Benchmark scoreboard (pre-registered, mechanically scored):** [benchmark/scoreboard.html](benchmark/scoreboard.html)
+> **Benchmark scoreboard (pre-registered, mechanically scored):** [benchmark/scoreboard.html](benchmark/scoreboard.html) · **The engine (Apache-2.0):** [github.com/ilPez00/physis-engine](https://github.com/ilPez00/physis-engine)
 
 **Two crates, one idea:** every fact anyone (human, agent, sensor) reports
 becomes an append-only observation with a sequence number and provenance.
