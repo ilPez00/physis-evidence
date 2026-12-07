@@ -1,5 +1,7 @@
 # physis-evidence — the evidence log that never rewrites history
 
+> **Benchmark scoreboard (pre-registered, mechanically scored):** [benchmark/scoreboard.html](benchmark/scoreboard.html)
+
 **Two crates, one idea:** every fact anyone (human, agent, sensor) reports
 becomes an append-only observation with a sequence number and provenance.
 Corrections never delete anything — they supersede. The world is the
