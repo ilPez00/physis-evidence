@@ -133,6 +133,14 @@ A larger context window or more tool calls does not count as improvement.
       implementation itself), 4 full / 3 partial / 2 miss / 0 abstain.
       The cost: ~43 s/task (1024-dim over ~135k cached vectors) and one
       ~2 h resumable cache sweep per model.
+
+      A semantic-lead rule (a confident model cosine leads the fused
+      list) moved task 7's top-1 to the right file — but the scorer
+      cannot credit behavioural truth cells (task 7's ground truth names
+      no path, so no run can score full on it), and the reorder shifted
+      task 5's tail rows: net 3/3/3. The rule stays an open PR, not
+      merged, until the scorer handles behavioural truth and the tail
+      effect is understood.
 - [ ] Arm D re-scored with a semantic mapper
 - [ ] Arm A on the full task set
 
@@ -148,6 +156,7 @@ On architecture-discovery questions over the same repo and revision:
 | C — Physis pipeline (post-fix, 2026-12-07) | 2/9 | 2 | 5 | **0** | ~14.5 s, 2 calls |
 | C — +content world & weighted fusion (2026-12-07) | 3/9 | 2 | 4 | **0** | ~14.5 s, 2 calls |
 | C — +mxbai-embed-large (2026-12-07) | **4/9** | **3** | **2** | **0** | ~43 s, 2 calls |
+| C — +semantic-lead rule (2026-12-07) | 3/9 | 3 | 3 | **0** | ~43 s, 2 calls |
 | D — Gortex+Physis | 1/8 | 0 | 7 | (mapper-inherited) | ~0.8 s, 2 calls |
 
 The only arm that finds the right file is the full agent loop. The fast
