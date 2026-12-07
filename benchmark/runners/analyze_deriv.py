@@ -42,14 +42,36 @@ def top_hit(text: str) -> str | None:
 
 
 def universe(binary: str, world: str) -> list[str]:
-    out = subprocess.run(
-        [binary, "object", "list", "--json", "--path", world],
-        capture_output=True,
-        text=True,
-        timeout=600,
-    ).stdout
-    ids = set(re.findall(r'"id"\s*:\s*"([^"]+)"', out))
-    return sorted(ids)
+    ids: set[str] = set()
+    # Per-kind object lists (the unfiltered list truncates/paginates).
+    for kind in ("file", "symbol", "document", "test"):
+        out = subprocess.run(
+            [binary, "object", "list", "--kind", kind, "--json"],
+            capture_output=True,
+            text=True,
+            timeout=600,
+            cwd=world,
+        ).stdout
+        ids.update(re.findall(r'"[^"]*id"\s*:\s*"([^"]+)"', out))
+    # Observation subjects + rel endpoints (covers derived chunks
+    # named at ingest: doc:/document:/file:/symbol:/test: subjects).
+    obs_path = Path(world) / ".physis-next" / "observations.jsonl"
+    for line in obs_path.read_text().splitlines():
+        if not line.strip():
+            continue
+        subject = json.loads(line).get("subject", "")
+        if subject.startswith("rel|"):
+            parts = subject.split("|", 3)
+            if len(parts) == 4:
+                ids.add(parts[2])
+                ids.add(parts[3])
+        elif subject.startswith(("file:", "symbol:", "document:", "doc:", "test:")):
+            ids.add(subject)
+    # Display prefix: hits render doc: subjects as document: ids.
+    normalized = set()
+    for i in ids:
+        normalized.add("document:" + i[4:] if i.startswith("doc:") else i)
+    return sorted(normalized)
 
 
 def apply_map(src: Path, dst: Path, inverse: dict[str, str]) -> dict[int, str | None]:

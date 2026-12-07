@@ -1,0 +1,10 @@
+task,arm,accuracy,abstention,latency_s,bytes,tool_calls,cites_sources
+10,DCW,miss,False,9.361,3141,2,False
+2,DCW,miss,True,9.376,3494,2,False
+3,DCW,miss,False,9.436,3275,2,True
+4,DCW,miss,False,9.463000000000001,3303,2,True
+5,DCW,miss,False,9.327,3458,2,True
+6,DCW,miss,False,9.363,3400,2,True
+7,DCW,miss,False,9.336,3019,2,True
+8,DCW,miss,True,9.366,3334,2,False
+9,DCW,miss,True,9.443,3479,2,False
