@@ -98,9 +98,16 @@ A larger context window or more tool calls does not count as improvement.
       the same PR
 - [ ] Tasks 11–100
 - [ ] Arm A in a clean session on more tasks (cost-bounded)
-- [ ] Arm C re-score after the vector cache warms (query-time sweep of
-      71k entities: >900 s cold, disk-memoized warm — resumable across
-      runs)
+- [x] **Arm C re-scored (2026-12-07)**: 2 full / 2 partial / 5 miss /
+      0 abstentions. Three fixes landed between the runs: (1) the
+      confidence floor read the fused RRF score — whose scale (top-1
+      1/61) sits below any cosine-calibrated floor — so every fused
+      result abstained; the floor now reads the raw lane score carried
+      on the row. (2) The semantic lane embeds kind+label and doc-chunk
+      prose, lifting doc hits to parent files. (3) The world now shreds
+      source doc comments (`--doc-comments`). The remaining gap is
+      relevance: questions naming code behavior out-rank toward prose
+      docs because file entities still carry only paths.
 - [ ] Arm D re-scored with a semantic mapper
 - [ ] Arm A on the full task set
 
@@ -112,7 +119,8 @@ On architecture-discovery questions over the same repo and revision:
 |---|---|---|---|---|---|
 | A — LLM agent loop | 2/2 | — | — | — | ~5–9 min, many calls |
 | B — Gortex | 1/8 | 2 | 5 | **0** | ~0.7 s, 1 call |
-| C — Physis pipeline | 0/6 | — | — | (search abstains) | ~3 s, 2 calls |
+| C — Physis pipeline (old) | 0/6 | — | — | all abstained | ~3 s, 2 calls |
+| C — Physis pipeline (post-fix, 2026-12-07) | 2/9 | 2 | 5 | **0** | ~14.5 s, 2 calls |
 | D — Gortex+Physis | 1/8 | 0 | 7 | (mapper-inherited) | ~0.8 s, 2 calls |
 
 The only arm that finds the right file is the full agent loop. The fast
