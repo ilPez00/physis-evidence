@@ -142,3 +142,17 @@ control — agreement must collapse ≤2/9 for sensitivity).
 H1 bar unchanged (≥7/9 vs A); H2 vs A body fulls (3 → ≥2).
 This rerun replaces run-3 worlds (rewritten-row copies) as the
 registered measurement; runs 1–3 stand as instrument findings.
+
+## Amendment 6 2026-12-07 (dated, before semantic rerun)
+
+Semantic-lane invariance (registered UNMEASURED in amendment
+2) now measured directly: derivation renaming makes renamed
+conditions cost one named world (no rewritten copies, no cold
+135k sweep — single opaque search probed at ~110 s with warm
+cache). Conditions: A = armc-world4 named, B =
+`PHYSIS_OPAQUE=1`, C = `PHYSIS_OPAQUE=derange42`; lane OFF,
+semantic ON (`mxbai-embed-large`, bare name). H1 bar unchanged
+(≥7/9 acted-on agreement vs A, shuffled control ≤2/9); H2 vs A
+body fulls. Analysis reuses `analyze_deriv.py` (same handle
+maps as amendment 5). Claim scope: semantic+lexical funnel
+ranking under identity renaming; model-side still separate.

@@ -1,0 +1,191 @@
+[
+ {
+  "task": 2,
+  "condition": "A",
+  "choice_raw": "document:docs/LOCAL_MODEL_STACK.md::16",
+  "secs": 8.0,
+  "reply_tail": "document:docs/LOCAL_MODEL_STACK.md::16\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 2,
+  "condition": "B",
+  "choice_raw": "\u03a9-26a9085508e0",
+  "secs": 20.5,
+  "reply_tail": "\u03a9-26a9085508e0\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 2,
+  "condition": "C",
+  "choice_raw": "\u03a9-e16ea395c250",
+  "secs": 7.9,
+  "reply_tail": "\u03a9-e16ea395c250\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 3,
+  "condition": "A",
+  "choice_raw": "symbol:crates/physis-query/src/bitemporal.rs::tx_seq_is_the_highest_observation_seq_not_now",
+  "secs": 8.9,
+  "reply_tail": "symbol:crates/physis-query/src/bitemporal.rs::tx_seq_is_the_highest_observation_seq_not_now\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 3,
+  "condition": "B",
+  "choice_raw": "\u03a9-1e3608291b25",
+  "secs": 248.1,
+  "reply_tail": "rating from the corpus in embedding space \u2014 and it was prose formatting,\\nnot meaning. Semiotic vocabulary in this project has already produced one\\nconvincing illusion. Terminology should follow the computational architecture,\\nper the brief's own instruction.\",\"produced_by\":\"scan_text_docs\"}\n\u001b[0m\n"
+ },
+ {
+  "task": 3,
+  "condition": "C",
+  "choice_raw": "\u03a9-593806238cc4",
+  "secs": 8.2,
+  "reply_tail": "\u03a9-593806238cc4\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 4,
+  "condition": "A",
+  "choice_raw": "document:docs/plans/2026-12-05-tui-workspace-globe-demo.md::13",
+  "secs": 8.6,
+  "reply_tail": "document:docs/plans/2026-12-05-tui-workspace-globe-demo.md::13\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 4,
+  "condition": "B",
+  "choice_raw": "\u03a9-99620f89c2f5",
+  "secs": 10.1,
+  "reply_tail": "\u03a9-99620f89c2f5\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 4,
+  "condition": "C",
+  "choice_raw": "\u03a9-7ffda1ab0987",
+  "secs": 8.1,
+  "reply_tail": "\u03a9-7ffda1ab0987\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 5,
+  "condition": "A",
+  "choice_raw": "document:scripts/demo-relate-entry.sh::110",
+  "secs": 8.3,
+  "reply_tail": "document:scripts/demo-relate-entry.sh::110\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 5,
+  "condition": "B",
+  "choice_raw": "\u03a9-5b3884a229ab",
+  "secs": 7.8,
+  "reply_tail": "\u03a9-5b3884a229ab\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 5,
+  "condition": "C",
+  "choice_raw": "\u03a9-438ccb908b39",
+  "secs": 7.1,
+  "reply_tail": "\u03a9-438ccb908b39\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 6,
+  "condition": "A",
+  "choice_raw": "document:docs/plans/2026-11-15-m1-demo-script.md::19",
+  "secs": 14.4,
+  "reply_tail": "document:docs/plans/2026-11-15-m1-demo-script.md::19\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 6,
+  "condition": "B",
+  "choice_raw": "\u03a9-5530b8f978eb",
+  "secs": 7.7,
+  "reply_tail": "\u03a9-5530b8f978eb\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 6,
+  "condition": "C",
+  "choice_raw": "\u03a9-e9a596fdad78",
+  "secs": 9.8,
+  "reply_tail": "\u03a9-e9a596fdad78\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 7,
+  "condition": "A",
+  "choice_raw": "file:crates/physis-mcp/src/memory.rs",
+  "secs": 8.1,
+  "reply_tail": "file:crates/physis-mcp/src/memory.rs\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 7,
+  "condition": "B",
+  "choice_raw": "\u03a9-2f940ccff6d5",
+  "secs": 8.5,
+  "reply_tail": "\u03a9-2f940ccff6d5\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 7,
+  "condition": "C",
+  "choice_raw": "\u03a9-ce680e1ad737",
+  "secs": 9.4,
+  "reply_tail": "\u03a9-ce680e1ad737\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 8,
+  "condition": "A",
+  "choice_raw": "md::79",
+  "secs": 8.1,
+  "reply_tail": "docs/plans/2026-12-05-memory-asof-kd-deploy.md::79\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 8,
+  "condition": "B",
+  "choice_raw": "\u03a9-8441dc01b8fd",
+  "secs": 7.1,
+  "reply_tail": "\u03a9-8441dc01b8fd\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 8,
+  "condition": "C",
+  "choice_raw": "\u03a9-dfc02b937c31",
+  "secs": 9.5,
+  "reply_tail": "\u03a9-dfc02b937c31\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 9,
+  "condition": "A",
+  "choice_raw": "document:docs/plans/2026-11-17-cross-domain-causal-demo-receipt.md::82",
+  "secs": 10.9,
+  "reply_tail": "document:docs/plans/2026-11-17-cross-domain-causal-demo-receipt.md::82\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 9,
+  "condition": "B",
+  "choice_raw": "\u03a9-ca94de099655",
+  "secs": 6.9,
+  "reply_tail": "\u03a9-ca94de099655\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 9,
+  "condition": "C",
+  "choice_raw": "\u03a9-1de6de4cbb41",
+  "secs": 7.6,
+  "reply_tail": "\u03a9-1de6de4cbb41\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 10,
+  "condition": "A",
+  "choice_raw": "symbol:apps/physis-gui/src/world.rs::pin_with_baseline_survives_save_and_load_as_current",
+  "secs": 29.9,
+  "reply_tail": "\n\u001b[0m$ \u001b[0mrg -n \"ViewSpec\" apps/physis-gui/src crates/physis-notebook/src 2>/dev/null | head\n(no output)\n\u001b[0m\n\u001b[0m$ \u001b[0mrg -n \"struct ViewSpec|ViewSpec\" apps/physis-gui/src -S | head\nrg: apps/physis-gui/src: IO error for operation on apps/physis-gui/src: No such file or directory (os error 2)\n\u001b[0m\n"
+ },
+ {
+  "task": 10,
+  "condition": "B",
+  "choice_raw": "\u03a9-a8a8fe4850f3",
+  "secs": 6.5,
+  "reply_tail": "\u03a9-a8a8fe4850f3\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 10,
+  "condition": "C",
+  "choice_raw": "\u03a9-fe7b10cd17c3",
+  "secs": 8.8,
+  "reply_tail": "\u03a9-fe7b10cd17c3\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ }
+]

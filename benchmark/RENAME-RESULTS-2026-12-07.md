@@ -104,3 +104,37 @@ remap can. Remaining unmeasured: semantic lane (sweep budget),
 model-side invariance, and every surface that still parses ids
 for paths besides BM25 `file_body` (GUI/MCP sites degrade to
 handles under opaque mode, by design choice recorded in #576).
+
+---
+
+## Amendment 6 execution — semantic lane (2026-12-07)
+
+Same derivation conditions, semantic lane ON (lane off):
+A = named baseline rerun, B = `PHYSIS_OPAQUE=1`, C =
+`PHYSIS_OPAQUE=derange42`; universe inverses as amendment 5.
+
+| Measure | A named | B renamed | C true-salt | Control |
+|---|---|---|---|---|
+| Acted-on object = A | — | **3/9** | 3/9 | 0/9 |
+| Body full/partial/miss | 7/1/1 | 0/6/3 | — | — |
+| Object full/partial/miss | 2/3/4 | 0/1/8 | — | — |
+
+Agreement pattern is exact: SAME on the three document tasks
+(5, 8, 9), DIFF on all six code tasks (2, 3, 4, 6, 7, 10);
+B and C-true agree task-for-task (salt-invariant ranking).
+
+- **H1 (≥7/9): FAIL — 3/9. H2 (body ≥ A−1): FAIL — 0 vs ≥6.**
+  Control sensitive (0/9).
+- **Channel located:** semantic chunk text for code entities
+  is name-bearing (ids/labels dominate the embedded text), so
+  renaming identity shifts embeddings and ranking; document
+  chunks are prose-dominated and invariant. Accuracy loss is
+  not a ranking shuffle among equals — body fulls collapse
+  7→0 while partials absorb the mass (0/6/3): the renamed
+  pipeline retrieves *nearby* evidence, not the answer.
+
+Claim scope: semantic funnel on this world/binary/model.
+Mitigation direction (registered, not built): semantic chunk
+composition that separates identity text from evidence text
+(embed bodies/signatures, keep ids out of the embedding), then
+re-measure under this same preregistration as amendment 7.
