@@ -84,8 +84,41 @@ A larger context window or more tool calls does not count as improvement.
       the cross-graph query joins a Gortex structural row with the
       Physis evidence row for the same file (54/54 files overlap after
       prefix alignment)
+- [x] **Arm D scored on tasks 2–10** (`scored-2026-12-06-armD.csv`):
+      1 full / 0 partial / 7 miss — **the combined arm inherits the
+      mapper's misses** (Gortex mapped the same wrong files as arm B;
+      physis context then faithfully described the wrong object)
+- [x] **Arm A scored (clean sessions, 2 tasks)**: 2/2 FULL — the only arm
+      that reliably finds the right file — at ~5–9 min and dozens of tool
+      calls per task
+- [x] **First-slice conclusion (see the table at the end)**
+- [x] **Search enrichment shipped**: the semantic leg now embeds
+      `kind + label` (not the bare label), drift-proof test included; a
+      pre-existing test initializer blocking the crate's suite fixed in
+      the same PR
 - [ ] Tasks 11–100
-- [ ] Arm A in a clean session (uncontaminated)
-- [x] Arm C first run recorded + CORRECTED: pipeline 0/6 (search abstains), context-step oracle bound 4/6 — the question→object step is the actionable gap
-- [ ] Arm C scored after search earns the question→object step
-- [ ] Arm D scored
+- [ ] Arm A in a clean session on more tasks (cost-bounded)
+- [ ] Arm C re-score after the vector cache warms (query-time sweep of
+      71k entities: >900 s cold, disk-memoized warm — resumable across
+      runs)
+- [ ] Arm D re-scored with a semantic mapper
+- [ ] Arm A on the full task set
+
+## First-slice conclusion (measured, 2026-12-06)
+
+On architecture-discovery questions over the same repo and revision:
+
+| Arm | Full | Partial | Miss | Abstain | Speed |
+|---|---|---|---|---|---|
+| A — LLM agent loop | 2/2 | — | — | — | ~5–9 min, many calls |
+| B — Gortex | 1/8 | 2 | 5 | **0** | ~0.7 s, 1 call |
+| C — Physis pipeline | 0/6 | — | — | (search abstains) | ~3 s, 2 calls |
+| D — Gortex+Physis | 1/8 | 0 | 7 | (mapper-inherited) | ~0.8 s, 2 calls |
+
+The only arm that finds the right file is the full agent loop. The fast
+structural arms share one failure shape: lexically plausible, semantically
+wrong, never abstaining. Physis's own search abstains (right shape) but
+could not map questions to files — the semantic leg existed but was off
+without an explicit embedder, and query-time embedding measured >900 s for
+one query at 71k entities. The fix shipped (kind+label enrichment) plus
+the load-bearing disk-memoized cache; the re-score is pending the warm-up.
