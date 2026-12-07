@@ -40,6 +40,8 @@ class Run:
     tool_calls: int
     body: str
     abstains: bool
+    top_hit: str | None = None
+    context_target: str | None = None
 
 
 def parse_tasks(path: Path) -> list[Task]:
@@ -122,6 +124,22 @@ def parse_run(path: Path, arm: str) -> Run | None:
     if "--- search:" in text:
         answer = text.split("--- search:", 1)[1].split("\n--- ", 1)[0]
     abstains = any(m in answer for m in abstain_markers) and len(answer) > 50
+    # Engine abstention phrase alignment (2026-12-07): the absence
+    # lane / empty-result render is a single `no match for "<q>"`
+    # line. That IS the engine abstaining; count it as such (the
+    # marker heuristic above remains for prose abstentions).
+    if answer.strip().startswith("no match for"):
+        abstains = True
+    # Object credit inputs: the acted-on objects (search top hit and
+    # the context step's target), parsed from the artifact itself.
+    top_hit = None
+    search_lines = [ln for ln in answer.splitlines() if ln.strip()]
+    if search_lines and not search_lines[0].startswith("no match for"):
+        parts = search_lines[0].split()
+        if len(parts) >= 2:
+            top_hit = parts[1]
+    ctx_m = re.search(r"--- context \(top hit: ([^)]+)\)", text)
+    context_target = ctx_m.group(1).strip() if ctx_m else None
     return Run(
         task_id=tid,
         arm=arm,
@@ -134,18 +152,29 @@ def parse_run(path: Path, arm: str) -> Run | None:
         tool_calls=int(calls.group(1)) if calls else 1,
         body=text,
         abstains=abstains,
+        top_hit=top_hit,
+        context_target=context_target,
     )
 
 
-def score(run: Run, task: Task) -> dict:
-    hit_full = any(p in run.body for p in task.truth_paths)
+def score(run: Run, task: Task, credit: str = "body") -> dict:
+    # body: truth path anywhere in the artifact (historical semantics).
+    # object: truth path credited only on the acted-on objects (search
+    # top hit / context target) — no incidental body-presence credit.
+    if credit == "object":
+        haystack = "\n".join(
+            x for x in (run.top_hit, run.context_target) if x
+        )
+    else:
+        haystack = run.body
+    hit_full = any(p in haystack for p in task.truth_paths)
     # partial: the crate name or file stem appears without the full path
     partial = False
     if not hit_full:
         for p in task.truth_paths:
             stem = Path(p).stem
             crate = p.split("/")[1] if "/" in p else ""
-            if (stem in run.body and stem != "") or (crate and crate in run.body):
+            if (stem in haystack and stem != "") or (crate and crate in haystack):
                 partial = True
                 break
     return {
@@ -167,6 +196,13 @@ def main() -> int:
     ap.add_argument("--runs", required=True)
     ap.add_argument("--arm", default="B")
     ap.add_argument("--out", default="scored.csv")
+    ap.add_argument(
+        "--credit",
+        choices=["body", "object"],
+        default="body",
+        help="body = truth path anywhere in artifact (historical); "
+        "object = credit only on search top hit / context target",
+    )
     args = ap.parse_args()
 
     tasks = {t.task_id: t for t in parse_tasks(Path(args.tasks))}
@@ -177,7 +213,7 @@ def main() -> int:
     for run_path in sorted(Path(args.runs).glob("*.md")):
         run = parse_run(run_path, args.arm)
         if run and run.task_id in tasks:
-            rows.append(score(run, tasks[run.task_id]))
+            rows.append(score(run, tasks[run.task_id], args.credit))
     if not rows:
         print("no runs matched the task sheet", file=sys.stderr)
         return 2
@@ -190,7 +226,8 @@ def main() -> int:
     abstain = sum(1 for r in rows if r["abstention"])
     print(
         f"{len(rows)} runs scored: full={full} partial={partial} "
-        f"miss={len(rows) - full - partial} abstained={abstain} -> {args.out}"
+        f"miss={len(rows) - full - partial} abstained={abstain} "
+        f"credit={args.credit} -> {args.out}"
     )
     return 0
 
