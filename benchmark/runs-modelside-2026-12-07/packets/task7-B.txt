@@ -1,0 +1,16 @@
+[file] Ω-cb78514eb29c: docs/MCP_SURFACE.md
+[file] Ω-2f940ccff6d5: crates/physis-reasoning/src/memory.rs
+[file] Ω-b208f1bef31b: crates/physis-mcp/src/memory.rs
+[symbol] Ω-f7ac398cf044: test failed_register_does_not_change_memory
+[file] Ω-770e06494e4a: crates/physis-cognition/tests/structural_memory.rs
+[file] Ω-d01be30ce57b: crates/physis-mcp/src/tools/areas/memory.rs
+[document] Ω-a8a8fe4850f3: 2026-12-06: five tools added (viewspec save/load, memory retire/purge, model artifact). The byte/token measurements below predate them and are due a re-run with `scripts/mcp-surface-cost.sh`.
+[document] Ω-ad648d272226: | Concept borrowed | How it appears in Physis | |-----------------|-------------------------| | Persistent semantic memory | `PhysisCore` nodes + hypotheses persisted via JSON | | Feedback-driven memory evolution | `ContextualQualityTracker` — fitness evolves per context | | Connected retrieval | `search_nodes` + hypothesis-evidence links | | Ontology grounding | OntologyLoader + CellClassifier + Hypothesis::ontology_refs |
+[document] Ω-004ee46a9f7a: PHYSIS_EMBEDDER=rp "$OVERLAY" --snapshot --memory "acceptance" --path "$W" --physis "$PHYSIS" >"$ROOT/p1" 2>&1 expect "memory pane names the ranking embedder" "MEMORY · embedder random-projection · semantic:false" "$ROOT/p1" expect "memory pane flags stale citations" "stale: src/gone.rs" "$ROOT/p1" expect_rx "memory pane rows carry seq" "#[0-9]+ success bench" "$ROOT/p1"
+[document] Ω-f8dd9bf3e46c: If any field is missing, the demo says "receipt incomplete" — it does not backfill from memory. `physis.remember` notes are reported evidence, not certified truth; the packet must use that wording.
+[document] Ω-1b385a7c7df3: **Deliberate gaps to report, not paper over.** Physis cannot purge a note (append-only log) and has no general memory-conflict queue, so the deletion family and the contradiction/drift families are expected to fail or be N/A. The adapter document says so before any score is quoted.
+[document] Ω-94d3a415fa7b: `PHYSIS_BIN=<path>/physis` selects the binary (defaults to `physis` on PATH). Nothing here is transcribed from memory: the outputs below are the files the script wrote.
+[document] Ω-1415436240d2: **Requested action:** Purge the unreachable objects associated with commit `186d1774ff533e3f17aab350a1fa183acbd8d30c` (tag object `eb13112932e12d5c9021fa0be1927be28d256858`) from `ilPez00/physis-computer` via GitHub Support object purge / repo garbage collection, and confirm when they are gone.
+[document] Ω-f53e1f94c641: Architecture Comparison: Physis and Adjacent Knowledge & Memory Systems
+[document] Ω-2dcbdf0253e0: `crates/physis-mcp/src/tools/areas/memory.rs`, the `physis.changes` arm.
+[document] Ω-3a051f894a8b: Revisions (re-measured, not from memory)

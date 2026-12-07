@@ -1,0 +1,14 @@
+[symbol] symbol:crates/physis-notebook/src/tests.rs::cells_survive_a_save_and_load: test cells_survive_a_save_and_load
+[file] file:crates/physis-notebook/src/tests.rs: crates/physis-notebook/src/tests.rs
+[test] test:crates/physis-notebook/src/tests.rs::a_corrupt_notebook_fails_clean_instead_of_crashing: crates/physis-notebook/src/tests.rs::a_corrupt_notebook_fails_clean_instead_of_crashing
+[symbol] symbol:apps/physis-tui/test_workspace.py::test_instance_save_and_load: test test_instance_save_and_load
+[test] test:crates/physis-notebook/src/tests.rs::a_goal_round_trips_through_the_file_with_its_point_and_scope: crates/physis-notebook/src/tests.rs::a_goal_round_trips_through_the_file_with_its_point_and_scope
+[symbol] symbol:apps/physis-gui/src/world.rs::pin_with_baseline_survives_save_and_load_as_current: test pin_with_baseline_survives_save_and_load_as_current
+[test] test:crates/physis-notebook/src/tests.rs::a_legacy_notebook_still_loads_without_steps: crates/physis-notebook/src/tests.rs::a_legacy_notebook_still_loads_without_steps
+[symbol] symbol:apps/physis-gui/src/views/paper.rs::page_owns_its_save_root_not_the_global_project: test page_owns_its_save_root_not_the_global_project
+[test] test:crates/physis-notebook/src/tests.rs::a_missing_notebook_loads_empty_rather_than_failing: crates/physis-notebook/src/tests.rs::a_missing_notebook_loads_empty_rather_than_failing
+[test] test:crates/physis-notebook/src/tests.rs::a_notebook_written_before_goals_still_loads: crates/physis-notebook/src/tests.rs::a_notebook_written_before_goals_still_loads
+[test] test:crates/physis-notebook/src/tests.rs::add_note_refuses_what_validate_would_reject: crates/physis-notebook/src/tests.rs::add_note_refuses_what_validate_would_reject
+[test] test:crates/physis-notebook/src/tests.rs::add_step_refuses_empty_and_over_limit: crates/physis-notebook/src/tests.rs::add_step_refuses_empty_and_over_limit
+[test] test:crates/physis-notebook/src/tests.rs::an_invalid_id_loads_as_default_rather_than_becoming_a_file_name: crates/physis-notebook/src/tests.rs::an_invalid_id_loads_as_default_rather_than_becoming_a_file_name
+[test] test:crates/physis-notebook/src/tests.rs::cells_survive_a_save_and_load: crates/physis-notebook/src/tests.rs::cells_survive_a_save_and_load
