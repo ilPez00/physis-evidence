@@ -157,17 +157,38 @@ def parse_run(path: Path, arm: str) -> Run | None:
     )
 
 
+def _path_credited_exact(path: str, haystack: str) -> bool:
+    # Boundary-aware exact-path credit (object mode): the truth path
+    # must appear as a complete token — not preceded by a path
+    # character, and followed by end / `::` / whitespace / quote /
+    # bracket. This rejects crate-prefix substring tokens such as
+    # `crates/physis-mcp` inside `…/physis-mcp/src/…/workspace.rs`
+    # (the registered derangement residual), while crediting full
+    # paths inside ids like `symbol:crates/…/log.rs::lock` or
+    # `file:crates/…/log.rs`.
+    pattern = (
+        r"(?<![A-Za-z0-9_./-])"
+        + re.escape(path)
+        + r"(?=$|::|[\s\"'\]\)])"
+    )
+    return re.search(pattern, haystack) is not None
+
+
 def score(run: Run, task: Task, credit: str = "body") -> dict:
     # body: truth path anywhere in the artifact (historical semantics).
     # object: truth path credited only on the acted-on objects (search
-    # top hit / context target) — no incidental body-presence credit.
+    # top hit / context target), with boundary-aware exact matching —
+    # no incidental body-presence or substring-prefix credit.
     if credit == "object":
         haystack = "\n".join(
             x for x in (run.top_hit, run.context_target) if x
         )
+        hit_full = any(
+            _path_credited_exact(p, haystack) for p in task.truth_paths
+        )
     else:
         haystack = run.body
-    hit_full = any(p in haystack for p in task.truth_paths)
+        hit_full = any(p in haystack for p in task.truth_paths)
     # partial: the crate name or file stem appears without the full path
     partial = False
     if not hit_full:
