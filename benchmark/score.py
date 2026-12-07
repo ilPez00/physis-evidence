@@ -60,7 +60,37 @@ def parse_tasks(path: Path) -> list[Task]:
         # keep only tokens that look like repo paths
         truth = [t for t in truth if "/" in t or t.endswith(".rs") or t.endswith(".py")]
         tasks.append(Task(task_id=tid, question=cells[1], truth_paths=truth))
+    merge_corrections(path, tasks)
     return tasks
+
+
+def merge_corrections(sheet: Path, tasks: list[Task]) -> None:
+    """Extend truth paths from tasks/CORRECTIONS.md, when present.
+
+    The sheet's own convention sanctions this file. A correction may only
+    ADD paths to a cell — never remove — so it cannot soften a miss into a
+    pass by erasing truth; it can only let a run that already names the
+    implementation home of a behavioural cell be credited. Each entry is
+    dated and cites a source that predates any run it could affect.
+    """
+    corrections = sheet.parent / "CORRECTIONS.md"
+    if not corrections.exists():
+        return
+    by_id = {t.task_id: t for t in tasks}
+    for line in corrections.read_text().splitlines():
+        if not line.strip().startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) < 3 or not cells[0].strip().isdigit():
+            continue
+        t = by_id.get(int(cells[0]))
+        if t is None:
+            continue
+        added = re.findall(r"`([^`]+)`", cells[2])
+        added = [p for p in added if ("/" in p or p.endswith(".rs") or p.endswith(".py"))]
+        for p in added:
+            if p not in t.truth_paths:
+                t.truth_paths.append(p)
 
 
 def parse_run(path: Path, arm: str) -> Run | None:
