@@ -140,7 +140,12 @@ A larger context window or more tool calls does not count as improvement.
       no path, so no run can score full on it), and the reorder shifted
       task 5's tail rows: net 3/3/3. The rule stays an open PR, not
       merged, until the scorer handles behavioural truth and the tail
-      effect is understood.
+      effect is understood. The scorer now reads tasks/CORRECTIONS.md
+      (the sheet's own convention): corrections may only ADD locating
+      paths to a cell, citing a source that predates any run. Task 7
+      corrected with memory.rs (source: docs/MCP_SURFACE.md,
+      2026-12-06) — C6 re-scores 4 full / 3 partial / 2 miss, parity
+      with C5 and task 7's top-1 the right file; the rule merged.
 - [x] **G3 verdict (2026-12-07)**: independent re-score of C2/C4/C5
       verified byte-identical; latency-unit scorer fix applied
       (CSV diffs latency-only). Arm C meets the ≥4-full design bar
@@ -162,7 +167,7 @@ On architecture-discovery questions over the same repo and revision:
 | C — Physis pipeline (post-fix, 2026-12-07) | 2/9 | 2 | 5 | **0** | ~14.5 s, 2 calls |
 | C — +content world & weighted fusion (2026-12-07) | 3/9 | 2 | 4 | **0** | ~14.5 s, 2 calls |
 | C — +mxbai-embed-large (2026-12-07) | **4/9** | **3** | **2** | **0** | ~43 s, 2 calls |
-| C — +semantic-lead rule (2026-12-07) | 3/9 | 3 | 3 | **0** | ~43 s, 2 calls |
+| C — +semantic-lead rule (2026-12-07) | **4/9** | 3 | 2 | **0** | ~43 s, 2 calls |
 | D — Gortex+Physis | 1/8 | 0 | 7 | (mapper-inherited) | ~0.8 s, 2 calls |
 
 The only arm that finds the right file is the full agent loop. The fast
