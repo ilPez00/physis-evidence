@@ -82,12 +82,29 @@ def main() -> int:
         if eid.startswith("file:"):
             table[eid[len("file:"):]] = handle
     ordered = sorted(table.items(), key=lambda kv: -len(kv[0]))
+    del ordered  # token-based rewrite below replaces substring scanning
+
+    import re as _re
+
+    token_re = _re.compile(r"[^\s\"'<>|]+")
 
     def rewrite(text: str) -> str:
-        for old, new in ordered:
-            if old in text:
-                text = text.replace(old, new)
-        return text
+        if not text:
+            return text
+
+        def repl(m: _re.Match) -> str:
+            tok = m.group(0)
+            if tok in table:
+                return table[tok]
+            core = tok.rstrip(".,;:)")
+            if core != tok and core in table:
+                return table[core] + tok[len(core):]
+            sym = "symbol:" + core
+            if sym in table:
+                return table[sym] + tok[len(core):]
+            return tok
+
+        return token_re.sub(repl, text)
 
     out_store = dst / ".physis-next"
     if out_store.exists():

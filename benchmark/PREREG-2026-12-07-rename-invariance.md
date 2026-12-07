@@ -61,3 +61,21 @@ n=9: rates with denominators; per-task flips named.
   or be scoped to surfaces that are invariant.
 - H2 is secondary: invariance of the acted-on object is the
   claim; accuracy preservation is the guardrail.
+
+## Amendment 2026-12-07 (dated, before any rerun)
+
+Run 1 measured a confound, recorded before remedy: in condition
+B all nine searches abstained (`no match`) — the absence lane's
+code-surface vocabulary collapses when ids are renamed, so no
+retrieval event occurred to compare. That is itself a naming
+dependency, located in the absence lane. Remedy, registered
+here before execution: (1) analyzer fix — abstain==abstain now
+counts as agreement (task 6 in run 1); (2) an engine env
+kill-switch `PHYSIS_ABSENCE_LANE=off` (part of the opaque
+slice) so retrieval invariance can be measured with the lane
+disabled; (3) conditions become A/B/C all with the lane OFF —
+A is rerun (named world, lane off) as the new baseline; the
+original lane-on joint artifacts remain the reference for the
+run-1 finding. H1/H2/control bars unchanged, computed against
+the lane-off baseline. H2's named-fulls baseline becomes the
+lane-off A run's body fulls.
