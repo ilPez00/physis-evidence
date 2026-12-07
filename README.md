@@ -1,4 +1,4 @@
-# physis-core — the evidence log that never rewrites history
+# physis-evidence — the evidence log that never rewrites history
 
 **Two crates, one idea:** every fact anyone (human, agent, sensor) reports
 becomes an append-only observation with a sequence number and provenance.
@@ -24,6 +24,9 @@ both the claim and its correction remain in the log
 cargo run -p physis-store --example provenance   # the mechanics
 cargo run -p physis-store --example why          # the whole story: two agents disagree
 ```
+
+[![CI](https://github.com/ilPez00/physis-evidence/actions/workflows/ci.yml/badge.svg)](https://github.com/ilPez00/physis-evidence/actions/workflows/ci.yml)
+![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 ## Quickstart
 
