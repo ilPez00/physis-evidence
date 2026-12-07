@@ -1,0 +1,6 @@
+task,arm,accuracy,abstention,latency_s,bytes,tool_calls,cites_sources
+101,C5CJ,miss,True,2.475,132,1,False
+102,C5CJ,miss,True,2.505,93,1,False
+103,C5CJ,miss,True,2.539,112,1,False
+104,C5CJ,miss,True,2.54,108,1,True
+105,C5CJ,miss,True,2.504,153,1,False
