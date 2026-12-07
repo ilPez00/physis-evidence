@@ -40,7 +40,7 @@ CONTROLS = {
     105: "Which component consumes the Kafka topic that streams external observations into the world, and where are its consumer offsets committed?",
 }
 TIMEOUT_S = 600
-ARM_LINE = "C5CJ (mxbai-embed-large, world armc-world4 --content, warm, absence-lane main)"
+ARM_LINE = "C5CJ (lane/embedder config in run log; see PREREG amendment)"
 
 
 def run_cmd(argv: list[str]) -> tuple[int, str]:
