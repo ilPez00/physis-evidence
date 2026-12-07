@@ -78,10 +78,17 @@ def main() -> int:
             continue
 
         search_section = search_out.strip()
+        # Diagnostic only: marker presence inside retrieved snippets is
+        # NOT engine abstention (a hit's own text can contain the
+        # words) and must not gate the context step. Abstention is
+        # judged post-hoc by score.py on the artifact. (Runner bug
+        # found 2026-12-07 on the run-1 task-102 artifact; fixed here,
+        # no re-run under the fix in this slice — see the G3 verdict
+        # addendum.)
         abstains = any(m in search_section for m in ABSTAIN_MARKERS)
         lines = [ln for ln in search_section.splitlines() if ln.strip()]
         top_hit = None
-        if lines and not abstains:
+        if lines:
             parts = lines[0].split()
             if len(parts) >= 2:
                 top_hit = parts[1]
@@ -102,7 +109,7 @@ def main() -> int:
             except subprocess.TimeoutExpired:
                 sections.append("--- context: TIMED OUT (see latency header)")
         if not sections[1:]:
-            sections.append("--- context: skipped (no confident top hit)")
+            sections.append("--- context: skipped (search returned no hits)")
 
         latency_ms = int((time.time() - started) * 1000)
         nbytes = len(search_out.encode()) + len(context_out.encode())
@@ -118,7 +125,7 @@ def main() -> int:
         )
         path = outdir / f"2026-12-07-armC5NEG-task{tid}.md"
         path.write_text(artifact)
-        verdict = "abstain(search)" if abstains else (f"top={top_hit}" if top_hit else "empty")
+        verdict = f"marker={abstains} top={top_hit}" if top_hit else f"marker={abstains} empty"
         summary.append((tid, verdict))
         print(f"task {tid}: {verdict} latency={latency_ms}ms -> {path}", flush=True)
 
