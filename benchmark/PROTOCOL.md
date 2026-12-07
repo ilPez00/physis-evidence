@@ -115,7 +115,22 @@ A larger context window or more tool calls does not count as improvement.
       are bounded to positive recall, not absence. REPLICATED: a second
       independent run of the same registered controls (committed by the
       second operator) produced the same 1/5 — same wrong top hits, same
-      OAuth2 abstention. The negative result stands on two runs.
+      OAuth2 abstention. The negative result stood on two runs.
+
+- [x] **The absence lane built and the controls now pass 5/5**
+      (2026-12-07, physis-next PRs #565–567): the pipeline abstains
+      before any lane runs when the question's plain-word vocabulary
+      contains a term the code surface never uses (measured contract:
+      18 real tasks → 0 absent tokens; 5 controls → ≥1 each; the
+      embedder's cosines could NOT separate them — controls scored
+      0.66–0.76, above real tasks'). The empty search case now emits an
+      honest abstention phrase the scorer and runner read. The cost is
+      registered: a real question phrased with a synonym the code never
+      uses abstains too — implementation discovery refuses to guess
+      about what it cannot see. Re-run of tasks 2–10 under the lane:
+      **4 full / 3 partial / 2 miss / 0 abstain — no regression**, and
+      task 7 (the arc's origin) scores full with the right file as
+      top-1. The design acceptance clause now passes on both sides.
 - [x] **Tasks 11–20 pre-registered + arm C scored** (2026-12-07,
       `tasks/tasks-11-20-preregistered.md`, every truth verified against
       the pinned tree before the sheet was written): 2 full / 6 partial /
