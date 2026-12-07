@@ -110,8 +110,18 @@ A larger context window or more tool calls does not count as improvement.
       docs. A follow-up (file text joined with the file's symbol names)
       did NOT move the matrix — the behavioral facts these tasks ask
       about live in code BODIES, which the world still does not carry
-      (bodies are hash lines). The next lever is body-level text in the
-      world: an observer/agent change, not a search change.
+      (bodies are hash lines). The next lever was body-level text:
+      **shipped** — `--content` (opt-in, golden-stable) chunks file bodies
+      into `document:<path>::L<line>` observations (512×400 chars/file,
+      full coverage under the scanner's own per-file cap), which the
+      existing doc-leg embeds and lifts with zero search-side changes;
+      the semantic lane's fusion votes doubled when a real embedder is
+      attached. Result: 3 full / 2 partial / 4 miss / 0 abstain. The
+      remaining miss on the retire/purge task is measured to the model:
+      nomic-embed-text itself scores the retirement paperwork (0.72)
+      above the actual behavior prose (0.60) for this question — the
+      limit is the embedder/question shape, not the pipeline. The
+      behaviour prose IS in the world and reachable; no abstentions.
 - [ ] Arm D re-scored with a semantic mapper
 - [ ] Arm A on the full task set
 
@@ -125,6 +135,7 @@ On architecture-discovery questions over the same repo and revision:
 | B — Gortex | 1/8 | 2 | 5 | **0** | ~0.7 s, 1 call |
 | C — Physis pipeline (old) | 0/6 | — | — | all abstained | ~3 s, 2 calls |
 | C — Physis pipeline (post-fix, 2026-12-07) | 2/9 | 2 | 5 | **0** | ~14.5 s, 2 calls |
+| C — +content world & weighted fusion (2026-12-07) | **3/9** | 2 | 4 | **0** | ~14.5 s, 2 calls |
 | D — Gortex+Physis | 1/8 | 0 | 7 | (mapper-inherited) | ~0.8 s, 2 calls |
 
 The only arm that finds the right file is the full agent loop. The fast
