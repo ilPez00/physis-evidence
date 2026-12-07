@@ -1,0 +1,63 @@
+# Pre-registration — rename invariance of retrieval (2026-12-07)
+
+Written and committed BEFORE any renamed-world run. Origin: share
+6b16f5d1 turn 21 ("Physis owns denotation. The model operates on
+structure"; rename-every-ID test), adopted in plan §28.
+
+## Question
+
+Does the current engine's retrieval depend on entity
+*denotations* (names/paths) or only on structure? If renaming
+every entity identifier (structure preserved) changes which
+object the pipeline acts on, the system has a naming dependency —
+measured here at the engine retrieval layer. Model-side
+invariance (an LLM consuming packets) is a separate claim and
+out of scope for this registration.
+
+## Conditions (same world content, same binary/config as joint)
+
+- **A (named):** existing joint-run artifacts
+  (`runs-controlfix-2026-12-07/tasks`) — reused, not rerun.
+- **B (renamed):** copy of `armc-world4` with every entity id
+  replaced by an opaque handle `Ω-%06d` (bijection over the
+  sorted entity set; ids rewritten in subjects, `rel|` parts,
+  bodies and props; kind prefixes dropped). Tasks 2–10 (F0)
+  rerun with the joint runner protocol.
+- **C (deranged control):** as B, but the bijection is shuffled
+  within kind groups (seeded). Analysis maps C's acted-on
+  objects back through the *true* B map, so C's apparent
+  agreement must collapse if the metric is sensitive.
+
+## Claims
+
+- **H1 (invariance):** ≥7/9 tasks have the same acted-on object
+  (search top hit, mapped back through the bijection) in B as
+  in A.
+- **H2 (no silent degradation):** body-credit fulls on
+  map-back artifacts ≥ named body fulls − 1.
+- **Control:** C agreement (same computation) ≤2/9.
+
+## Protocol
+
+Worlds `armc-world6` (B) and `armc-world7` (C) built by a
+committed rewriter script; bijection maps stored with the
+artifacts (analysis-side only). Runs: joint runner, binary =
+current main build, bare `mxbai-embed-large`, tasks 2–10 only
+(controls abstain by absence lane in all conditions; excluded
+here, registered). Map-back artifacts replace handles with the
+original ids (B: true map; C: true map applied to shuffled
+handles — i.e. wrong objects) and are scored with the committed
+`score.py` (body + object credit). Timeouts → INVALID, counted.
+n=9: rates with denominators; per-task flips named.
+
+## Reading
+
+- H1 pass + control collapse ⇒ retrieval is structure-driven
+  under renaming at this layer; opaque-handle UX (engine slice)
+  is then safe to build on.
+- H1 fail ⇒ naming dependency located per flipped task
+  (BM25-over-names / semantic chunks are the candidate
+  channels); the opaque slice must then address those channels
+  or be scoped to surfaces that are invariant.
+- H2 is secondary: invariance of the acted-on object is the
+  claim; accuracy preservation is the guardrail.
