@@ -141,9 +141,11 @@ def main() -> int:
             fh.write(json.dumps(obs, ensure_ascii=False) + "\n")
     inverse = {h: i for i, h in forward.items()}
     # Leak scan: no collected id (or bare file path) may survive.
+    # Token-set intersection (fast) rather than per-needle substring scans.
     written = (out_store / "observations.jsonl").read_text()
-    leaks = sum(1 for old in table if old in written)
-    print(f"leak-scan surviving mapped strings: {leaks}")
+    surviving = token_re.findall(written)
+    leaks = sum(1 for tok in surviving if tok in table)
+    print(f"leak-scan surviving mapped tokens: {leaks}")
     map_out.write_text(
         json.dumps(
             {"forward": forward, "inverse_handle_to_original": inverse},
