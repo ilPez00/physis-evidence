@@ -29,9 +29,8 @@ with provenance on every node: 272,014 observations → 86 MB script →
 71,673 nodes in Relate in 78 s.
 
 Apache-2.0. Local-first, no cloud in the loop. Repo:
-https://github.com/ilPez00/physis-evidence (benchmark record in
-benchmark/, scoreboard.html is the summary). The active engine tree is
-physis-next; the benchmark and the public record live here.
+https://github.com/ilPez00/physis-engine (Apache-2.0)
+Benchmark record + scoreboard: https://github.com/ilPez00/physis-evidence
 
 Questions welcome — especially "how is this different from Zep/Graphiti":
 temporal graphs are the nearest neighbor; the difference is the

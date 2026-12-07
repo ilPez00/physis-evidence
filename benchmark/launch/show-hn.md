@@ -25,5 +25,5 @@ Known limits, stated: behavioural questions whose facts live in code
 bodies still miss; a question phrased with synonyms the code never uses
 abstains; the whole thing is one operator + AI agents.
 
-Repo (Apache-2.0): https://github.com/ilPez00/physis-evidence
-Engine tree: physis-next (same org). Benchmark: /benchmark.
+Repo (Apache-2.0): https://github.com/ilPez00/physis-engine
+Benchmark record: https://github.com/ilPez00/physis-evidence

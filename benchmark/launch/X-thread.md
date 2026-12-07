@@ -30,4 +30,4 @@ graph in 78 seconds. Every fact in the graph carries evidence_seqs.
 7/ Apache-2.0, local-first, one binary. The MCP context server is a
 9.6 MB download — no crates, no build:
 curl -L github.com/ilPez00/physis-evidence/releases/download/v1.10.0-mcp/physis-context-mcp-1.10.0-linux-x86_64.tar.gz | tar xz
-Benchmark record (with the failures) in the replies.
+Repo: github.com/ilPez00/physis-engine · Benchmark record (with the failures): github.com/ilPez00/physis-evidence
