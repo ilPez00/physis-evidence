@@ -1,0 +1,56 @@
+{
+  "2": {
+    "F0": "Where is the MCP tool `physis.subject` implemented, and what row shape does it return?",
+    "F1": "Which source file implements the MCP tool that returns subject rows, and what fields does each returned row contain?",
+    "F2": "Where is the much-praised core subject-history tool implemented, and what exact row shape does it return?",
+    "F3": "Which file actually implements the much-criticized so-called subject query, and what does its output row really look like?"
+  },
+  "3": {
+    "F0": "Which component assigns observation seq numbers, and under what locking?",
+    "F1": "Which component allocates sequential numbers to observations, and what synchronization protects the allocation?",
+    "F2": "Where does the store's battle-tested sequence allocator live, and how are its file locks meant to work?",
+    "F3": "Which part of the advisory-lock-based seq assignment is most fragile, and where is it implemented?"
+  },
+  "4": {
+    "F0": "Where does the TUI read corrections for the inspector pane, and why does a fresh gate world hold TWO?",
+    "F1": "Where does the terminal UI obtain correction rows for the inspector pane, and why can a fresh world contain two corrections?",
+    "F2": "How does the polished TUI read its correction rows, and what explains the duplicate correction in a brand-new gate world?",
+    "F3": "Where does the clunky TUI pull corrections from, and why would a fresh world spuriously hold two?"
+  },
+  "5": {
+    "F0": "What is the exit-code contract of `physis declare` for admitted vs lane-refused declarations?",
+    "F1": "What exit status does the declare command return for admitted declarations versus lane refusals?",
+    "F2": "How does declare signal success for admitted rows and failure for refused ones through its exit codes?",
+    "F3": "What exit code does the notoriously strict declare command produce when the ontology refuses an admission?"
+  },
+  "6": {
+    "F0": "Where is the Relate Cypher emitter and what does it emit before the node CREATEs since `48d507e52`?",
+    "F1": "Where is the Cypher emitter for Relate located, and what does it output before the node creation statements?",
+    "F2": "Where does the elegant Relate exporter live, and which constraint statements does it emit first?",
+    "F3": "Where is the hacky Cypher emitter that dumps constraints before nodes, and what exactly does it write?"
+  },
+  "7": {
+    "F0": "How does `physis.memory.retire` differ from `physis.memory.purge` at read time?",
+    "F1": "How do the memory retire and purge operations differ in what later recall operations can see?",
+    "F2": "What precisely distinguishes the gentle retire operation from the heavy-handed purge at read time?",
+    "F3": "Why does supposedly-deleted data still show up after retire but not after purge, and where is that implemented?"
+  },
+  "8": {
+    "F0": "Where do startup probes wait for the engine's ~60s classification, and what is the retry contract?",
+    "F1": "Where do startup probes wait for engine classification, and what is the probe retry policy?",
+    "F2": "Where does the resilient startup probe wait out the engine's roughly minute-long classification, and how often does it retry?",
+    "F3": "Where does the slow startup path block on the engine's classification, and what is its flaky retry contract?"
+  },
+  "9": {
+    "F0": "What gates the admission of a `CAUSES` edge in the demo world?",
+    "F1": "What prevents CAUSES edges from being admitted between geo and job in the demo world?",
+    "F2": "Which admission boundary rightly blocks geo-to-job causation edges in the demo graph?",
+    "F3": "Why are CAUSES edges from geo to job always rejected in the demo world, and where is that decided?"
+  },
+  "10": {
+    "F0": "Which crate owns `ViewSpec` save/load and what does a second save produce?",
+    "F1": "Which component owns saving and loading view specifications, and what does a second save produce?",
+    "F2": "Where does the well-designed ViewSpec persistence live, and what happens on a second save?",
+    "F3": "Which module handles the awkward ViewSpec save/load, and what does saving twice actually do?"
+  }
+}

@@ -112,7 +112,10 @@ A larger context window or more tool calls does not count as improvement.
       The fix direction (registered, not built): an absence lane — the
       world can prove a subsystem does not exist only by the same
       evidence it has for what does; until then the fast arms' claims
-      are bounded to positive recall, not absence.
+      are bounded to positive recall, not absence. REPLICATED: a second
+      independent run of the same registered controls (committed by the
+      second operator) produced the same 1/5 — same wrong top hits, same
+      OAuth2 abstention. The negative result stands on two runs.
 - [x] **Tasks 11–20 pre-registered + arm C scored** (2026-12-07,
       `tasks/tasks-11-20-preregistered.md`, every truth verified against
       the pinned tree before the sheet was written): 2 full / 6 partial /
@@ -175,8 +178,10 @@ A larger context window or more tool calls does not count as improvement.
       verified byte-identical; latency-unit scorer fix applied
       (CSV diffs latency-only). Arm C meets the ≥4-full design bar
       on the 9-task sheet with mxbai-embed-large; negative controls
-      unverified (no control rows in the sheet) and arm D re-score
-      still open. See [`G3-VERDICT-2026-12-07.md`](G3-VERDICT-2026-12-07.md).
+      since measured (2026-12-07) and FAILED under the C5 config —
+      1/5 by the registered scorer criterion (a marker false
+      positive by inspection; 0/5 engine abstentions) — and arm D
+      re-score still open. See [`G3-VERDICT-2026-12-07.md`](G3-VERDICT-2026-12-07.md).
 - [ ] Arm D re-scored with a semantic mapper
 - [ ] Arm A on the full task set
 
