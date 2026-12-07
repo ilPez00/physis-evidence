@@ -107,7 +107,11 @@ A larger context window or more tool calls does not count as improvement.
       prose, lifting doc hits to parent files. (3) The world now shreds
       source doc comments (`--doc-comments`). The remaining gap is
       relevance: questions naming code behavior out-rank toward prose
-      docs because file entities still carry only paths.
+      docs. A follow-up (file text joined with the file's symbol names)
+      did NOT move the matrix — the behavioral facts these tasks ask
+      about live in code BODIES, which the world still does not carry
+      (bodies are hash lines). The next lever is body-level text in the
+      world: an observer/agent change, not a search change.
 - [ ] Arm D re-scored with a semantic mapper
 - [ ] Arm A on the full task set
 
