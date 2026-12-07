@@ -67,3 +67,40 @@ and model-side invariance: UNMEASURED (registered follow-ups).
 The engine change this bench motivated (`PHYSIS_ABSENCE_LANE`
 switch, PR #574) and the handle verbs shipped; the derivation
 channel is the registered next slice for the opaque programme.
+
+---
+
+## Amendment 5 execution — derivation-mode rerun (2026-12-07)
+
+Derivation renaming shipped meanwhile (PRs #575/#576:
+`PHYSIS_OPAQUE` load-time remap + path side-map + label
+preservation; the first cut broke retrieval because bodies
+resolve through ids and labels carry the corpus — measured and
+fixed in-test). Rerun under amendment 5: B = armc-world4 +
+`PHYSIS_OPAQUE=1`, C = `PHYSIS_OPAQUE=derange42`, lane/semantic
+off, A = laneoff2-named baseline. Universe-computed inverses
+(103,974 entities).
+
+| Measure | A named | B renamed | C true-salt | C shuffled (control) |
+|---|---|---|---|---|
+| Acted-on object = A | — | **8/9** | 8/9 | 0/9 |
+| Body full/partial/miss | 3/4/2 | 2/5/2 | 2/5/2 | — |
+| Object full/partial/miss | 1/1/7 | 1/0/8 | — | 0/0/9 |
+
+- **H1: PASS — 8/9 ≥ 7.** The one DIFF (task 10) is a universe
+  map gap (test-kind entity handle absent from the analyzer
+  universe; its snippet names the same test A acted on) —
+  counted DIFF conservatively.
+- **Control: sensitive — 0/9 ≤ 2** under kind-shuffled inverse.
+- **H2: PASS at exact bound — body 2 ≥ 3−1.** C-true accuracy
+  identical to B (2/5/2): ranking is salt-invariant.
+
+Reading: with renaming at derivation (ids renamed in the
+snapshot itself, bodies/labels intact as evidence), lexical/
+graph retrieval acts on the same objects under renamed
+identity. The earlier FAIL was an instrumentation boundary —
+post-hoc row rewriting cannot rename a derived graph; load-time
+remap can. Remaining unmeasured: semantic lane (sweep budget),
+model-side invariance, and every surface that still parses ids
+for paths besides BM25 `file_body` (GUI/MCP sites degrade to
+handles under opaque mode, by design choice recorded in #576).
