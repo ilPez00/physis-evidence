@@ -81,7 +81,17 @@ def parse_run(path: Path, arm: str) -> Run | None:
     )
     # An honest abstention is the engine SAYING it cannot answer, not an
     # empty file. Empty output is an invalid run, not abstention.
-    abstains = any(m in text for m in abstain_markers) and len(text) > 50
+    #
+    # Two-step pipelines (search + context) carry the context step's
+    # routine empty-section footer — "none recorded (absence of evidence,
+    # not evidence of absence)" — in every artifact. That boilerplate is
+    # not an abstention; the abstention is the SEARCH step saying it has
+    # nothing. Judge the markers in the search section when the artifact
+    # has one, the whole body otherwise (single-step arms).
+    answer = text
+    if "--- search:" in text:
+        answer = text.split("--- search:", 1)[1].split("\n--- ", 1)[0]
+    abstains = any(m in answer for m in abstain_markers) and len(answer) > 50
     return Run(
         task_id=tid,
         arm=arm,
