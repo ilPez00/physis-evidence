@@ -9,11 +9,14 @@ Devpost 2026-12-12 03:00 CET.
 - [x] Engine published, compile-verified, audited post-push
 - [x] Scoreboard page live (repo blob)
 - [x] MCP binary release with verified install line
-- [ ] **Scoreboard on GitHub Pages** (ilpez00.github.io/physis-evidence —
-      the shareable URL; blob URLs die in screenshots)
-- [ ] physis-gate: check action.yml → draft GitHub Marketplace listing
-- [ ] physis-evidence README: link the release + the engine
-- [ ] Baseline metrics recorded (stars/downloads = 0 today)
+- [x] **Scoreboard LIVE on GitHub Pages: https://ilpez00.github.io/physis-evidence/**
+      (verified 200, serving 2026-12-07)
+- [x] physis-gate: action.yml marketplace-ready; listing draft written
+      (benchmark/launch/gate-marketplace.md) — publishing = one semver
+      release on the repo, operator's click
+- [x] physis-evidence README + drafts now carry the Pages URL
+- [x] Baseline recorded (2026-12-07 ~21:00 CET): stars 0/0, forks 0,
+      **release downloads: 2** (first nonzero signal within hours)
 
 ## Phase 1 — the postable artifacts (autonomous drafts, operator posts)
 - [x] X thread draft (7 posts, refusal receipts + install line)
