@@ -45,7 +45,9 @@ def main() -> int:
             for handle in sorted(inverse, key=len, reverse=True):
                 text = text.replace(handle, inverse[handle])
             (dst / artifact.name).write_text(text)
-            tid = int(re.search(r"task(\d+)", artifact.name).group(1))
+            m = re.search(r"task(\d+)", artifact.name)
+            assert m is not None
+            tid = int(m.group(1))
             tops[tid] = top_hit(text)
         return tops
 
@@ -56,8 +58,8 @@ def main() -> int:
         a_text = (named_dir / f"2026-12-07-armC5CJ-task{tid}.md").read_text()
         a_top = top_hit(a_text)
         b_top, c_top = b_tops.get(tid), c_tops.get(tid)
-        ok_b = a_top is not None and a_top == b_top
-        ok_c = a_top is not None and a_top == c_top
+        ok_b = a_top == b_top
+        ok_c = a_top == c_top
         agree_b += ok_b
         agree_c += ok_c
         print(
