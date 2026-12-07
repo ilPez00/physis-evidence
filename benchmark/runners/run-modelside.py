@@ -20,7 +20,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from analyze_deriv import handle_of, universe  # noqa: E402
-from run_joint import TASKS  # noqa: E402
+
+# F0 questions, verbatim from runners/run-joint.py TASKS (2-10).
+TASKS = {
+    2: "Where is the MCP tool `physis.subject` implemented, and what row shape does it return?",
+    3: "Which component assigns observation seq numbers, and under what locking?",
+    4: "Where does the TUI read corrections for the inspector pane, and why does a fresh gate world hold TWO?",
+    5: "What is the exit-code contract of `physis declare` for admitted vs lane-refused declarations?",
+    6: "Where is the Relate Cypher emitter and what does it emit before the node CREATEs since `48d507e52`?",
+    7: "How does `physis.memory.retire` differ from `physis.memory.purge` at read time?",
+    8: "Where do startup probes wait for the engine's ~60s classification, and what is the retry contract?",
+    9: "What gates the admission of a `CAUSES` edge in the demo world?",
+    10: "Which crate owns `ViewSpec` save/load and what does a second save produce?",
+}
 
 OPENCODE = Path.home() / ".opencode" / "bin" / "opencode"
 MODEL = "opencode/big-pickle"
