@@ -166,3 +166,28 @@ tops exactly on all 9 tasks (prereg validity condition met).
   semantic unfixed 3/9, body 7→0 (amend. 6) → semantic fixed
   7/9, body 7→7 (amend. 7). The semantic lane is now
   identity-invariant at the registered bar on this world.
+
+---
+
+## Universe correction 2026-12-08 (instrument fix, post-hoc, disclosed)
+
+`analyze_deriv.py` built its entity universe from per-kind
+`object list` output — which truncates at 50 rows per kind
+(15,892 symbol matches, `truncated=true`, measured). Handles
+whose originals appeared neither in those 50 rows nor as
+observation subjects stayed unmapped and counted DIFF. Fix:
+universe now unions snapshot-cache entity ids (71,673).
+Re-analysis is monotone (unmapped→mapped: DIFF→SAME or stays
+DIFF), so corrected agreements are upper bounds of the
+originals, never manufactured:
+
+| Amendment | B agreement (orig → corrected) | C-true | Control | Body B |
+|---|---|---|---|---|
+| 5 (lexical/graph) | 8/9 → **9/9** | 9/9 | 0/9 | 2/5/2 (unchanged) |
+| 6 (semantic unfixed) | 3/9 → 3/9 | 3/9 | 0/9 | 0/6/3 (unchanged) |
+| 7 (semantic fixed) | 7/9 → **9/9** | 9/9 | 0/9 | 7/1/1 (unchanged) |
+
+Amendment 6 unchanged at 3/9 under the corrected instrument —
+the fix resolves mapping gaps, it does not create agreement.
+Original verdicts above stand as-first-measured; this section
+supersedes only the agreement counts.
