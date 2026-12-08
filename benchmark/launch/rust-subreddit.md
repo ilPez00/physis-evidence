@@ -20,8 +20,8 @@ re-verified. Full failure story in the benchmark record.
 
 2. **Pre-registered benchmark, published failures.** Ground truth
 written before any engine run, mechanical scorer, second-operator
-replication. The pipeline answers 4 full / 3 partial on 10
-architecture-discovery tasks at ~43 s / 2 tool calls; an LLM agent loop
+replication. The pipeline answers 4 full / 3 partial / 2 miss on 9
+pre-registered tasks (tasks 2–10) at ~43 s / 2 tool calls; an LLM agent loop
 matches accuracy at 5–9 minutes. We published the parts that failed.
 
 3. **Export to a real graph.** `physis export-relate` emits Cypher 25
