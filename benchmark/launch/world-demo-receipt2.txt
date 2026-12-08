@@ -1,0 +1,24 @@
+== world: /tmp/physis-world-ZM9y
+== 1. ingest live feeds (bounded fetch, honest receipts)
+usgs/quakes: parsed 222 · accepted 222 · refused 0 · 158571 bytes · sha 053ea5f5d4b5
+ecb-fx/fx: parsed 1 · accepted 1 · refused 0 · 70 bytes · sha 9409cc402a13
+celestrak/sats: parsed 12 · accepted 12 · refused 0 · 2016 bytes · sha 2f9adbef05e6
+open-meteo/weather: parsed 1 · accepted 1 · refused 0 · 370 bytes · sha fec37a3efdc1
+== 2. the cadence floor is declared, and refusing to hammer a source is the default
+Error: cadence: last live fetch of https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD was 1s ago, the declared minimum for ecb-fx/fx is 3600s; use --from-cache to replay the pinned payload
+   (parse-and-receipt without touching the log:)
+ecb-fx/fx: parsed 1 · accepted 0 · refused 0 · 70 bytes · sha 9409cc402a13 · dry-run (log untouched)
+== 3. read a fact back with its receipt
+SUBJECT geo:usgs:quakes:usgs:aka2026yhavui — 1 row(s) at head
+  #0 [connector:usgs] geo:usgs:quakes:usgs:aka2026yhavui
+      {"id":"usgs:aka2026yhavui","layer":"quakes","lat":57.104,"lon":-156.884,"seq":0,"observed_at":"2026-12-08T15:41:05.908Z","freshness_secs":861,"label":"M1.8 55 km SE of Ugashik, Alaska"}
+== 3b. a natural-language question over the ingested world (kind-scoped)
+0.03 geo:usgs:quakes:usgs:nc75475076 M0.8 3 km NNW of The Geysers, CA
+0.03 geo:usgs:quakes:usgs:nc75475011 M0.7 3 km NNW of The Geysers, CA
+0.03 geo:usgs:quakes:usgs:nc75475131 M0.9 10 km NE of San Martin, CA
+== 4. the refusal: a topic no source covers
+no match for "where is the kpop idol database implemented" — nothing in this world's evidence names these terms; treat the answer as UNKNOWN, not as a list of files.
+== 5. export the multi-domain world as a provenance graph
+export-relate
+== world.cypher: /tmp/physis-world-ZM9y/world.cypher
+== every node in that file carries evidence_seqs
