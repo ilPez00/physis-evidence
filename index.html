@@ -34,7 +34,7 @@
 <tr><td><b>C — Physis pipeline</b> (mxbai + content world + weighted fusion + semantic lead + absence lane)</td><td class="n good"><b>4</b></td><td class="n">3</td><td class="n">2</td><td class="n good"><b>0</b></td><td class="n">~43 s, 2 calls</td></tr>
 <tr><td>D — structural + Physis combined</td><td class="n">1</td><td class="n">0</td><td class="n bad">7</td><td class="n">—</td><td class="n">~0.8 s, 2 calls</td></tr>
 </table>
-<div class="panel">Tasks 11–20 (second pre-registered sheet): <b>2 full / 6 partial / 2 miss / 0 abstain</b> — 18-task total: <b>6 full / 9 partial / 4 miss / 0 abstain</b>.</div>
+<div class="panel">Tasks 11–20 (second pre-registered sheet): <b>2 full / 6 partial / 2 miss / 0 abstain</b> — 19-task total: <b>6 full / 9 partial / 4 miss / 0 abstain</b>.</div>
 
 <h2>The negative controls — the part most benchmarks skip</h2>
 <div class="panel">Five questions about subsystems that <b>do not exist</b> in the repo (leader election, OAuth2, gRPC transport, snowflake-ID sharding, Kafka ingestion) — each absence <i>proven by grep before any run</i>. The only correct behaviour is abstention.</div>
@@ -50,31 +50,6 @@
 The fast structural arms share one failure shape: lexically plausible, semantically wrong, never abstaining. The agent loop wins on accuracy and loses on cost by two orders of magnitude. Physis's pipeline is the fast arm that learned to say "I don't know" — and its remaining misses are named, not hidden: behavioural truths whose facts live in code bodies, and one genuine two-module ambiguity the sheet surfaced. This page is generated from the pre-registered record; the raw artifacts, the scorer, and every correction are in <code>benchmark/</code>.
 </div>
 
-
-<h2>The field, honestly (checked 2026-12-07)</h2>
-<div class="panel">
-"Provenance for agent memory" stopped being empty ground this year. The
-nearest neighbors, read from their own pages and talks:
-</div>
-<table>
-<tr><th>Who</th><th>What they ship</th><th>Where Physis differs — and where it loses</th></tr>
-<tr><td><b>Zep / Graphiti</b> (31.6k★)</td><td>Temporal knowledge graphs; provenance as graph structure — episodes kept verbatim, facts carry <code>valid_at/invalid_at</code>, merges preserve lineage. Their AI Engineer talk is literally "provenance in agent memory."</td><td><span class="bad">They are far ahead on distribution, enterprise readiness and extraction breadth.</span> <span class="good">But their provenance guards LLM-synthesized facts — the synthesis itself is the paper-trail problem they manage. Physis's ingest path is deterministic: the observer is code, so the receipt is the observation, not a trace of an LLM's reading.</span></td></tr>
-<tr><td><b>SurrealDB agent memory</b></td><td>"Answers you can prove" — source objects, decision/retrieval/response traces, audit streams, OpenTelemetry export.</td><td><span class="bad">A database vendor with distribution; traces-as-a-feature done well.</span> <span class="good">No abstention story: the answer is always served. Physis's measured 5/5 on absence-proven unanswerable questions is the line they don't publish.</span></td></tr>
-<tr><td><b>ThinkingMemory</b> (Apache-2.0)</td><td>Recall-as-a-primitive: fused retrieval, <code>recall(as_of=…)</code>, recursive provenance trace, MCP server, bitemporal Postgres.</td><td><span class="bad">The closest pitch to Physis's — turnkey, packed-to-budget.</span> <span class="good">Again: no refusal lane, no measurement record.</span></td></tr>
-<tr><td><b>Repo, Semantica</b></td><td>Governed enterprise memory; W3C PROV-O + SHA-256 for regulated industries.</td><td>Semantica owns the compliance framing Physis's audit tier would sell into — that tier needs a sharper wedge than PROV-O compliance.</td></tr>
-<tr><td><b>The claim-verification wave</b> (evalid, agent-polygraph, evidence-judge, Continuum — all 2026)</td><td>"Claimed ≠ verified": sealed runs, replay-from-snapshot, session-log audits. A whole micro-ecosystem formed this year.</td><td><span class="bad">Sharper focus than physis-gate on the test-claim problem specifically.</span> <span class="good">All of them verify <i>what the agent did</i>. None verify <i>what the agent knows</i> against an observed world model — and none ship a pre-registered evaluation of themselves.</span></td></tr>
-</table>
-<div class="panel">
-<b>What survives the comparison:</b> the field converged on recording provenance.
-It has not converged on (1) a <b>deterministic ingest path</b> — every neighbor's
-provenance guards facts an LLM synthesized; (2) <b>measured abstention</b> —
-refusing what the evidence cannot support, with negative controls; (3) an
-<b>evaluation protocol</b> — pre-registration, mechanical scoring, published
-failures. The empty niche moved: it is no longer "receipts" (everyone claims
-them), it is <b>"the receipts you can check, the refusal you can trust, and the
-harness that grades the checkers."</b> That reframing is not spin; it is what
-the comparison above leaves standing.
-</div>
 <h2>How to reproduce</h2>
 <div class="panel"><code>benchmark/PROTOCOL.md</code> carries the protocol, the task sheets (ground truth written before any run), the runner conventions, the scorer (<code>score.py</code>), the scored CSVs, and the corrections log. Tasks 11–100 remain pre-registerable by anyone; the negative-controls sheet ships with its absence proofs.</div>
 
