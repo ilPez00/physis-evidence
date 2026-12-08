@@ -138,3 +138,31 @@ Mitigation direction (registered, not built): semantic chunk
 composition that separates identity text from evidence text
 (embed bodies/signatures, keep ids out of the embedding), then
 re-measure under this same preregistration as amendment 7.
+
+---
+
+## Amendment 7 execution — identity-free semantic (2026-12-07)
+
+Fix shipped as physis-next PR #579 (`Snapshot.opaque_ids` +
+`original_id` resolver at the three identity-parse sites).
+Same protocol as amendment 6; A rerun reproduced amendment-6 A
+tops exactly on all 9 tasks (prereg validity condition met).
+
+| Measure | A named | B renamed | C true-salt | Control |
+|---|---|---|---|---|
+| Acted-on object = A | — | **7/9** | 7/9 | 0/9 |
+| Body full/partial/miss | 7/1/1 | 7/1/1 | — | — |
+| Object full/partial/miss | 2/3/4 | 1/2/6 | — | — |
+
+- **H1: PASS — 7/9 ≥ 7.** **H2: PASS — body fulls preserved
+  exactly (7 = 7 ≥ 6).** Control sensitive (0/9); B≡C-true
+  task-for-task (salt-invariant).
+- Remaining DIFFs: task 3 (`observation_lock` — B top's snippet
+  names the same fn; handle absent from analyzer universe,
+  counted DIFF conservatively) and task 6 (B picks the *test*
+  entity sibling where A picks the symbol — a kind-level
+  near-miss, body still full-credit).
+- Evolution across amendments: lexical/graph 8/9 (amend. 5) →
+  semantic unfixed 3/9, body 7→0 (amend. 6) → semantic fixed
+  7/9, body 7→7 (amend. 7). The semantic lane is now
+  identity-invariant at the registered bar on this world.

@@ -47,3 +47,45 @@ transfer to the model layer: the packet is invariant, the
 consumer is not — the next lever is packet presentation for
 models (inspect-shaped structure, handle+evidence grouping),
 which is a design question, not a retrieval one.
+
+---
+
+## Amendment 8 execution — repeat floor + presentation (2026-12-07)
+
+Pre-registered in `PREREG-2026-12-07-model-side-invariance.md`
+amendment 8. Saved packets re-asked: A twice more (identical
+input), B once restructured as OBJECT/KIND/EVIDENCE blocks (B2).
+
+| Condition | Agreement vs original A |
+|---|---|
+| A-repeat 1 (identical named packet) | **3/9** |
+| A-repeat 2 (identical named packet) | **3/9** |
+| B2 (opaque, restructured presentation) | 4/9 |
+| B (first run, opaque raw) | 4/9 (reference) |
+
+- **Sampling floor measured: 3/9.** On identical input the
+  model changes its pick on 6/9 tasks. Per the pre-registered
+  interpretation rule, B-A agreement (4/9) does **not** fall
+  below the A-A floor — there is no evidence in this data that
+  renaming degrades the model's choice beyond its own
+  nondeterminism. The amendment-8 attribution replaces the
+  first run's caveat with a measurement: identifier-dependence
+  is *not separated* because the floor itself is the effect.
+- **H1 (≥7/9): still FAIL for B2 (4/9)** — nominally; and A-A
+  repeats also fail any such bar by construction. The bar
+  measures determinism this endpoint does not have.
+- **Presentation B2: no gain** (4/9 = raw B 4/9, within the
+  3/9 floor noise). OBJECT/KIND/EVIDENCE restructuring does
+  not recover choices.
+- Caveats: big-pickle latency degraded during repeats (several
+  300 s timeouts recorded as None; task 8 all-None in repeats);
+  repeats ran hours after the first run (endpoint serving may
+  drift). Task 8's original-A extraction artifact (`md::79`)
+  affects all conditions equally.
+
+Revised reading: single-sample model choice on packets is
+dominated by sampling variance at this serving; invariance
+claims at the model layer need either a deterministic/low-
+temperature serving with a measured repeat floor ≥8/9 first,
+or agreement counted over majority votes. Engine-side
+invariance (amendments 5–7) remains the load-bearing layer.

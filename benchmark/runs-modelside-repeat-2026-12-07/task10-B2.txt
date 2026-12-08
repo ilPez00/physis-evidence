@@ -1,0 +1,71 @@
+OBJECT Ω-65401dfc08cc
+KIND symbol
+test cells_survive_a_save_and_load
+
+OBJECT Ω-cd7756bde814
+KIND file
+crates/physis-notebook/src/tests.rs
+
+OBJECT Ω-4df5c6dcf1a5
+KIND symbol
+test test_instance_save_and_load
+
+OBJECT Ω-539360bbc157
+KIND symbol
+test pin_with_baseline_survives_save_and_load_as_current
+
+OBJECT Ω-a4f6a2cec352
+KIND symbol
+test page_owns_its_save_root_not_the_global_project
+
+OBJECT Ω-2beee4595911
+KIND symbol
+test nb_goal_then_point_then_scope_survives_a_save_and_reopen
+
+OBJECT Ω-49f938d041e4
+KIND symbol
+test save_edit_appends_and_current_switches
+
+OBJECT Ω-b559ce422d41
+KIND symbol
+test undo_is_bounded_and_cleared_by_save
+
+OBJECT Ω-3266e22096ac
+KIND symbol
+test confirmed_save_writes_through_runtime_and_reports_receipt
+
+OBJECT Ω-92b16a056b99
+KIND symbol
+test zero_system_one_thresholds_survive_save_and_reload
+
+OBJECT Ω-040d4c2aef15
+KIND symbol
+fn save
+
+OBJECT Ω-b734600b92ed
+KIND document
+What we steal: the one-store discipline. Our first draft stored primitive docs as observations (a second versioning store beside `primitives.jsonl`) and was cut before commit — `Runtime::save/load_primitive` deleted, canonical store stays `list_primitives/primitive/primitive_history/primitive_used_by/ save_primitive_edit/rollback_primitive/run_primitive` in `primitives.rs`.
+
+OBJECT Ω-a8a8fe4850f3
+KIND document
+2026-12-06: five tools added (viewspec save/load, memory retire/purge, model artifact). The byte/token measurements below predate them and are due a re-run with `scripts/mcp-surface-cost.sh`.
+
+OBJECT Ω-ce5c7f85836a
+KIND document
+**First notebook packet — V19 / INVESTIGATE:** read notebook `Cell`/load/save, runtime `answer_traced` WriteNote branch, HUD `save_notebook` and snapshot ingestion. Source-write scope empty; allowed output is the assigned V19 evidence handoff. Use an isolated store and supported exact binary to request a note, then inspect notebook bytes/reload/world entities. Record claimed completion versus actual persistence, plus positive control through the existing `:nb` save path. If binary does not match source, classify stale artifact before accusing current source. Outcome seals the smallest identity/write compatibility packet; no new notebook.
+
+OBJECT Ω-aebb3402d030
+KIND document
+**Point demonstrated:** retrieval improves with use, without retraining and without sending anything to a vendor. Requires a persisted tracker across sessions — verify `QualityTracker::save`/`load` is wired into the MCP path.
+
+OBJECT Ω-c70794821dcd
+KIND document
+Acceptance: - `cargo test -p physis-notebook`: reorder roundtrip, save/load, list filters invalid ids. - `cargo test -p physis-gui`: cell-click sets focus (pure part extracted). - Manual: pin → reorder → save → reopen → order and markers survive. - `MAX_CELLS` and validation errors reported verbatim, never truncated.
+
+OBJECT Ω-eaea768426f8
+KIND document
+- what the loop is; - which stage owns which receipt; - which surface can do which stage; - what makes a stage fail honestly; - how a fresh checkout proves the loop still works.
+
+OBJECT Ω-4d4cfb958662
+KIND document
+3. `stage_or_save` branches on the scope and nothing else changes about the flow: first Enter stages the diff preview, second Enter writes.

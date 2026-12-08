@@ -1,0 +1,47 @@
+OBJECT Ω-1e3608291b25
+KIND file
+docs/WORLD_MODEL_CONTRACT.md
+
+OBJECT Ω-dba966bf89ef
+KIND symbol
+test tx_seq_is_the_highest_observation_seq_not_now
+
+OBJECT Ω-ad6a8f896b66
+KIND symbol
+test the_observation_delta_is_a_seq_range
+
+OBJECT Ω-68965dec9824
+KIND document
+| Question | Answered by | |---|---| | Who or what produced this claim or change? | `Observation.produced_by`, `Event.actor: ActorId`, `ActionReceipt.actor`, `TaskOutcome` observation `by("task")` | | What evidence supports it? | `Relation.provenance` (observation seqs), `Fact.derived_from`, `Fact.method`, `Evidence` | | Which state was it based on? | `Revision`, `ActionReceipt.world_before`, `Task.created_seq` (the delta baseline), `ConstraintLogEntry.revision` | | Has that state changed since? | `physis.changes --since_seq`, revision comparison, `checks_at_revision` mismatch detection | | What was modified? | `Delta` / `Mutation`; `TaskOutcome.changed_subjects` (derived from the log) | | Which checks ran, and which passed? | `ConstraintLogEntry.checks: Vec<CheckOutcome>`, `AttemptRecord.checks: Vec<CheckRun>` | | What remains unknown? | `MAY_CALL` edges; `unverified_checks`; `unreported(&declared)`; `excluded_subjects`; `target_source: unknown`; `Verdict::Unrun` / `Unverifiable` |
+
+OBJECT Ω-07e4184fe0fb
+KIND document
+1. What the component is, and is not
+
+OBJECT Ω-3c8e5daf0900
+KIND document
+The 2026-11-17 directive asked for a report explaining what already worked, what was connected, which claims remain unverified, what actually improved, and which component should be developed next. Every figure below is printed from a committed artifact; the sources are named. Where a number does not exist, the report says so instead of estimating.
+
+OBJECT Ω-2c6c827eef99
+KIND document
+readarray -t TURNS < <( printf 'List the modules under crates/physis-search/src and give a one-line role for each. Which of those modules renders the cache-stable prompt prefix? Where is that prefix persisted on disk, and in what format? What does the prefix ledger aggregate, and which command reads it?' )
+
+OBJECT Ω-5c89860f0596
+KIND document
+5. Which component should be developed next
+
+OBJECT Ω-65b6ad376d3e
+KIND document
+Must add front-page status: "HISTORICAL RESEARCH LINEAGE — SUPERSEDED BY 'PROPOSE, DO NOT CERTIFY'" Create research/P3_SUPERSESSION.md explaining what was superseded, which numbers are stale, and where canonical results live.
+
+OBJECT Ω-da5aa67dfd45
+KIND document
+This is a better fit and it makes the epistemics honest: the interpretant is explicitly *another sign*, never truth, which is precisely Physis's own architecture. Divergence is then **not** a sign component at all — it is a property of two interpretants of the same object, which is what makes it interesting.
+
+OBJECT Ω-617ec7a17414
+KIND document
+Ablations (mission Section 12 → which component earns the improvement)
+
+OBJECT Ω-9909c27a8cee
+KIND document
+The remaining gap is an explicit adjudication record (who resolved a conflict, under which policy, citing what); recall can show the conflict and the lineage, but it does not yet record a resolution.
