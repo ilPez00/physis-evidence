@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="ui-sans-serif,system-ui,Segoe UI,sans-serif">
+  <rect width="1200" height="630" fill="#0b0e14"/>
+  <rect x="24" y="24" width="1152" height="582" rx="14" fill="#121826" stroke="#24304a"/>
+  <text x="52" y="78" fill="#5eead4" font-size="26" font-weight="700">Physis — pre-registered four-arm benchmark</text>
+  <text x="52" y="102" fill="#8a94a8" font-size="14">ground truth before any run · mechanical scorer · negative controls · failures published</text>
+  <g font-size="16" fill="#8a94a8">
+    <text x="52" y="150">ARM</text>
+    <text x="600" y="150">FULL</text>
+    <text x="680" y="150">PARTIAL</text>
+    <text x="790" y="150">MISS</text>
+    <text x="870" y="150">ABSTAIN</text>
+    <text x="990" y="150">SPEED</text>
+  </g>
+  <g font-size="17" fill="#dce3f2">
+    <text x="52" y="185">LLM agent loop</text>
+    <text x="600" y="185">2/2</text>
+    <text x="990" y="185" fill="#8a94a8">~5–9 min · many calls</text>
+    <text x="52" y="225">structural code graph</text>
+    <text x="600" y="225">1</text><text x="680" y="225">2</text>
+    <text x="790" y="225" fill="#f87171">5</text>
+    <text x="870" y="225" fill="#5eead4">0</text>
+    <text x="990" y="225" fill="#8a94a8">~0.7 s · 1 call</text>
+    <text x="52" y="265" font-weight="700" fill="#5eead4">Physis pipeline</text>
+    <text x="600" y="265" font-weight="700" fill="#5eead4">4</text><text x="680" y="265">3</text>
+    <text x="790" y="265">2</text>
+    <text x="870" y="265" font-weight="700" fill="#5eead4">0</text>
+    <text x="990" y="265" fill="#8a94a8">~43 s · 2 calls</text>
+    <text x="52" y="305">combined</text>
+    <text x="600" y="305">1</text><text x="680" y="305">0</text>
+    <text x="790" y="305" fill="#f87171">7</text>
+  </g>
+  <line x1="52" y1="335" x2="1148" y2="335" stroke="#24304a"/>
+  <text x="52" y="372" fill="#f0abfc" font-size="19" font-weight="700">Negative controls — questions about subsystems that do not exist</text>
+  <g font-size="16" fill="#dce3f2">
+    <text x="52" y="404">first run</text>
+    <text x="200" y="404" fill="#f87171">1/5 abstained — 4 confidently answered with unrelated docs</text>
+    <text x="52" y="434">after the absence lane</text>
+    <text x="270" y="434" fill="#5eead4">5/5 abstained — and the real-task scoreboard did not move</text>
+  </g>
+  <text x="52" y="472" fill="#8a94a8" font-size="14">the embedder scored absent subsystems 0.66–0.76 — HIGHER than the real ones. vocabulary was the only separating signal.</text>
+  <text x="52" y="520" fill="#5eead4" font-size="18" font-weight="700">272,014 observations → 86 MB Cypher → 71,673-node provenance graph in 78 s</text>
+  <text x="52" y="548" fill="#8a94a8" font-size="14">every node carries evidence_seqs — the observation numbers that established the fact</text>
+  <text x="52" y="588" fill="#5a6478" font-size="13">github.com/ilPez00/physis-engine · ilpez00.github.io/physis-evidence · Apache-2.0</text>
+</svg>
