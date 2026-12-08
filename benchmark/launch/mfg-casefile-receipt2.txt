@@ -1,0 +1,48 @@
+== world: /tmp/physis-mfg-XuPU
+== 1. seed the fixture (suppliers, components, assemblies, BOM, products, POs, the notice)
+seeded 28 observations -> /tmp/physis-mfg-XuPU/.physis-next/observations.jsonl
+== 2. declare the BOM through the admission boundary (assembly REQUIRES component)
+   declared 9 BOM edges through the lock/seq path
+== 3. the impact walk: what depends on the discontinued component
+   (the object's relations, as the fold admits them:)
+assembly:demo-mfg:ASM-7 --REQUIRES--> component:demo-mfg:PN-1042
+assembly:demo-mfg:ASM-7B --REQUIRES--> component:demo-mfg:PN-1042
+assembly:demo-mfg:ASM-11 --REQUIRES--> component:demo-mfg:PN-1042
+== 4. the substitution candidates, as the world records them
+SUBJECT component:demo-mfg:PN-2001 — 1 row(s) at head
+  #8 [connector:demo-mfg] component:demo-mfg:PN-2001
+SUBJECT component:demo-mfg:PN-3100 — 1 row(s) at head
+  #9 [connector:demo-mfg] component:demo-mfg:PN-3100
+== 5. the three plans, priced from the fixture rows
+IMPACT of discontinuing PN-1042 (hydraulic valve 3/2, supplier ACME)
+  effective 2027-01-31; last order date 2026-12-15
+  assemblies affected: ASM-7 (qty 2/unit, line-7 mixer unit), ASM-7B (qty 1/unit, line-7B dosing unit), ASM-11 (qty 1/unit, filler carousel)
+  products affected:   PRD-100 (skid mixer station), PRD-140 (dosing station), PRD-200 (fill+pack line)
+  open POs stranded:   PO-2201 x600 (delivery 2027-01-15) = EUR 7,440 at list price
+  stock coverage:      480 units = 4.0 weeks at 120/week
+
+PLAN A: switch to PN-2001 (NOVA)
+  unit cost EUR 13.40 (+1.00 vs 12.40); lead 7d vs 14d
+  annual volume 6240 units -> annual cost delta EUR +6,240
+  note: pin-compatible drop-in; declared EQUIVALENT_TO after bench check
+
+PLAN B: switch to PN-3100 (BALKAN)
+  unit cost EUR 10.90 (-1.50 vs 12.40); lead 21d vs 14d; adapter PN-1150 x1/unit (+EUR 4.10/unit; stock 900)
+  annual volume 6240 units -> annual cost delta EUR +16,224
+  note: requires adapter gasket per unit; declared DIFFERS_FROM with the counterexample seq
+
+PLAN C: switch to IN-HOUSE (reman cell)
+  unit cost EUR 17.40 (+5.00 vs 12.40); lead 0d vs 14d
+  annual volume 6240 units -> annual cost delta EUR +31,200
+  note: capacity 50 units/week; no supplier dependency
+
+Every figure above traces to a fixture row; the demo script cites
+the observation subjects next to the graph it walks.
+== 6. export the world as a provenance graph (every node cites evidence_seqs)
+wrote /tmp/physis-mfg-XuPU/.physis-next/world.cypher (10 nodes, 9 edges, 0 edges dropped by scope, 0 facts out of scope)
+export-relate
+   world.cypher: /tmp/physis-mfg-XuPU/.physis-next/world.cypher (21 CREATE statements)
+CREATE (:COMPONENT {name: 'component:demo-mfg:PN-1042', label: 'demo-mfg:PN-1042', evidence_seqs: 3, seq_first: 28, seq_last: 34});
+MATCH (a:ASSEMBLY {name: 'assembly:demo-mfg:ASM-7'}), (b:COMPONENT {name: 'component:demo-mfg:PN-1042'}) CREATE (a)-[:REQUIRES {confidence: 1, provenance: [28],
+MATCH (a:ASSEMBLY {name: 'assembly:demo-mfg:ASM-7'}), (b:COMPONENT {name: 'component:demo-mfg:PN-1043'}) CREATE (a)-[:REQUIRES {confidence: 1, provenance: [29],
+== the casefile is on the record
