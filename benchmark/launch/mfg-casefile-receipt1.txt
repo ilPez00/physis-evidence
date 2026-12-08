@@ -1,0 +1,47 @@
+== world: /tmp/physis-mfg-HGQ3
+== 1. seed the fixture (suppliers, components, assemblies, BOM, products, POs, the notice)
+seeded 28 observations -> /tmp/physis-mfg-HGQ3/.physis-next/observations.jsonl
+== 2. declare the BOM through the admission boundary (assembly DEPENDS_ON component)
+   (declare refused: ASM-7 -> PN-1042)
+   (declare refused: ASM-7 -> PN-1043)
+   (declare refused: ASM-7B -> PN-1042)
+   (declare refused: ASM-7B -> PN-1044)
+   (declare refused: ASM-9 -> PN-1044)
+   (declare refused: ASM-9 -> PN-1043)
+   (declare refused: ASM-11 -> PN-1042)
+   (declare refused: ASM-11 -> PN-1045)
+   (declare refused: ASM-12 -> PN-2001)
+   declared 0 BOM edges through the lock/seq path
+== 3. the impact walk: what depends on the discontinued component
+== 4. the substitution candidates, as the world records them
+SUBJECT ext:demo-mfg:component:PN-2001 — 1 row(s) at head
+  #8 [connector:demo-mfg] ext:demo-mfg:component:PN-2001
+SUBJECT ext:demo-mfg:component:PN-3100 — 1 row(s) at head
+  #9 [connector:demo-mfg] ext:demo-mfg:component:PN-3100
+== 5. the three plans, priced from the fixture rows
+IMPACT of discontinuing PN-1042 (hydraulic valve 3/2, supplier ACME)
+  effective 2027-01-31; last order date 2026-12-15
+  assemblies affected: ASM-7 (qty 2/unit, line-7 mixer unit), ASM-7B (qty 1/unit, line-7B dosing unit), ASM-11 (qty 1/unit, filler carousel)
+  products affected:   PRD-100 (skid mixer station), PRD-140 (dosing station), PRD-200 (fill+pack line)
+  open POs stranded:   PO-2201 x600 (delivery 2027-01-15) = EUR 7,440 at list price
+  stock coverage:      480 units = 4.0 weeks at 120/week
+
+PLAN A: switch to PN-2001 (NOVA)
+  unit cost EUR 13.40 (+1.00 vs 12.40); lead 7d vs 14d
+  annual volume 6240 units -> annual cost delta EUR +6,240
+  note: pin-compatible drop-in; declared EQUIVALENT_TO after bench check
+
+PLAN B: switch to PN-3100 (BALKAN)
+  unit cost EUR 10.90 (-1.50 vs 12.40); lead 21d vs 14d; adapter PN-1150 x1/unit (+EUR 4.10/unit; stock 900)
+  annual volume 6240 units -> annual cost delta EUR +16,224
+  note: requires adapter gasket per unit; declared DIFFERS_FROM with the counterexample seq
+
+PLAN C: switch to IN-HOUSE (reman cell)
+  unit cost EUR 17.40 (+5.00 vs 12.40); lead 0d vs 14d
+  annual volume 6240 units -> annual cost delta EUR +31,200
+  note: capacity 50 units/week; no supplier dependency
+
+Every figure above traces to a fixture row; the demo script cites
+the observation subjects next to the graph it walks.
+== 6. export the world as a provenance graph (every node cites evidence_seqs)
+== the casefile is on the record
