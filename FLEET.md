@@ -14,6 +14,16 @@ that puts it in front of a different audience.
 |---|---|
 | [physis-evidence](https://github.com/ilPez00/physis-evidence) | The pre-registered four-arm benchmark: ground truth before runs, mechanical scorer, negative controls — **and the published failures**. [Scoreboard](https://ilpez00.github.io/physis-evidence/). Also ships the commercial MCP binary release. |
 
+## The world demo (the engine reading live data, on the record)
+`demos/world-demo.sh` in the engine repo: ingests four public feeds
+(USGS earthquakes, ECB exchange rates, CelesTrak satellites, Open-Meteo
+weather) with honest receipts; answers natural-language questions from
+the ingested world (quakes near California, current weather, EUR/USD);
+projects the latest measured value labelled "PREDICTED, unverified";
+abstains when a prop is missing; degrades honestly when a feed is down
+(receipt v3 ran EXIT 0 with two of four feeds returning 503). Receipts
+v1–v5 in `physis-evidence/benchmark/launch/`.
+
 ## Surfaces (each points a different audience at the engine)
 | Repo | Audience | One line |
 |---|---|---|
