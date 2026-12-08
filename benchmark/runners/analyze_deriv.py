@@ -53,6 +53,17 @@ def universe(binary: str, world: str) -> list[str]:
             cwd=world,
         ).stdout
         ids.update(re.findall(r'"[^"]*id"\s*:\s*"([^"]+)"', out))
+    # Snapshot-cache entity ids: the complete derived universe.
+    # (Per-kind object lists truncate at 50 rows — amendment-7
+    # task 3's top handle was missing from the universe for exactly
+    # this reason; measured 2026-12-07, correction recorded.)
+    cache_path = Path(world) / ".physis-next" / "snapshot-cache.json"
+    if cache_path.exists():
+        try:
+            cached = json.loads(cache_path.read_text())
+            ids.update(cached.get("entities", {}).keys())
+        except Exception:
+            pass
     # Observation subjects + rel endpoints (covers derived chunks
     # named at ingest: doc:/document:/file:/symbol:/test: subjects).
     obs_path = Path(world) / ".physis-next" / "observations.jsonl"

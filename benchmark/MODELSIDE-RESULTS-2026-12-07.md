@@ -89,3 +89,25 @@ claims at the model layer need either a deterministic/low-
 temperature serving with a measured repeat floor ≥8/9 first,
 or agreement counted over majority votes. Engine-side
 invariance (amendments 5–7) remains the load-bearing layer.
+
+
+---
+
+## Amendment 9 execution — temperature-0 determinism probe (2026-12-08)
+
+Plan S6 (`2026-12-08-max-shock-value-plan.md`): identical saved A
+packets asked twice at temperature 0.0, seed 42, on a local
+controllable serving (ollama `qwen2.5:1.5b-instruct` on air;
+runner `runners/run-temp0-probe.py`). Metric: self-agreement
+A1==A2 (a different model from the big-pickle originals, so
+vs-original agreement is not the metric).
+
+**Result: 8/9 SAME** (task 4 differs across identical temp-0
+calls — near-tie logits / batching nondeterminism in the
+serving stack). Against the stochastic-hosted A–A floor of 3/9
+(amendment 8), a deterministic serving restores near-perfect
+repeatability on the same packets. Claim, precisely scoped:
+end-to-end invariance is achievable under temp-0 serving with a
+measured floor of 8/9 (n=9, 1.5B local model); it is not a
+property of stochastic endpoints, and capability (choosing the
+*right* identifier) is a separate axis this probe does not score.
