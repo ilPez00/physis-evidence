@@ -1,0 +1,35 @@
+OBJECT Ω-9e66159c3fd8
+KIND file
+docs/plans/2026-12-04-capability-lease-decision.md
+
+OBJECT Ω-0efc4ffbf376
+KIND symbol
+test a_citation_the_store_does_not_hold_is_reported
+
+OBJECT Ω-21f133a43d10
+KIND document
+> **Which authority does a caller hold, and where does Physis already refuse?**
+
+OBJECT Ω-b77c90342f0c
+KIND document
+**The literal gate collided with documenting the trap.** `! grep -rn 'PHICS_LOG_LEVEL' .env*` is a substring check, so the first draft of the `.env.example` comment — which named the typo, exactly as the packet's own §Why does — turned the gate red. The comment now describes the trap without reproducing the token ("two other spellings … neither is read by anything"), and `src/web/mod.rs:3729` keeps the exact strings, since the gate does not scan `src/`. Worth recording because it will recur: *a gate that forbids a string punishes the file that explains why it is forbidden*, and the fix is always to move the literal into the artifact the gate does not read.
+
+OBJECT Ω-cda500b8f562
+KIND document
+The measurement, and why it is not "does the abstraction read well"
+
+OBJECT Ω-35c59a96cb5d
+KIND document
+An empty world has no classified rows, so no `actors.json` is needed for a loopback bind. A world that does hold classified observations refuses to serve over HTTP without actor tokens, because the caller could ask for `restricted`.
+
+OBJECT Ω-99620f89c2f5
+KIND document
+- `apps/physis-tui` is a 251-line Python/Textual M1–M3 read-only tabbed surface (World, Observations, Boot timeline, What can I do here?). It talks MCP over HTTP (`POST /mcp`), one `tools/call` per read. - `WorkspaceSpec`, `PaneNode`, `PaneBinding` and `WorkspaceInstance` **already exist** in `crates/physis-projection/src/viewspec.rs` with validation and a `machine-investigation` test fixture. This is the contract the audit calls "missing abstraction #1"; it is landed. - **No surface uses it.** `apps/physis-tui` never mentions `WorkspaceSpec`, and there is no split-pane layout, no globe pane, no machine inspector and no SSH action. Those are the gap. - `physis.globe.project` already returns map features (subject, seq, kind, source, class, nullable lat/lon, unmapped/withheld counts). It is the data path for a globe; no new engine tool is needed. - `physis host` produces real `machine:` / `boot:` / `service:` rows. A live gate can use a real host world; the test transport for SSH must be a stub.
+
+OBJECT Ω-690dc953e2d3
+KIND document
+Status: current. This is the first file a fresh agent should read, followed by [DEV_PLAN.md](../../DEV_PLAN.md) and the owning plan for the selected item. It describes state and the next safe action; it does not turn a blocked design into permission to guess.
+
+OBJECT Ω-d79ca0515d6a
+KIND document
+So the world holds the operator's *intent* and nothing about its own execution: no card, gate, branch, worker, merge or receipt is an entity, and every note it does hold is unverified by construction (`inconclusive` is the honest verdict — nothing checked them).

@@ -1,0 +1,31 @@
+OBJECT Ω-567e7c9e0efb
+KIND file
+scripts/demo-relate-entry.sh
+
+OBJECT Ω-00b7cfe0908f
+KIND symbol
+test test_admitted_command_failure_reaches_the_exit_status
+
+OBJECT Ω-816e58c794d4
+KIND symbol
+test admitted_edge_citing_the_seq_is_admitted
+
+OBJECT Ω-5b3884a229ab
+KIND document
+say "-- step 3: declare the cross-domain chain (canonical surface) --" # Every declaration appends through the store's lock/seq path and is judged # by the fold's admission boundary. Admitted = exit 0; lane-refused = exit 1 # with the row retained as a named contradiction. Both are asserted here. declare_expect() { local want="$1" s="$2" p="$3" t="$4"; shift 4 local out code out="$("$BIN" declare "$s" "$p" "$t" --path "$W" "$@" 2>&1)" code=$? if [ "$code" != "$want" ]; then say "$out"; die "declare $s $p $t: exit $code, wanted $want" fi printf '%s\n' "$out" | head -2 } declare_expect 0 printer:voron RUNS job:freight-run-1 declare_expect 0 job:freight-run-1 REQUIRES item:crate-aeolian-1 \ --valid-from 2026-11-01T00:00:00Z --actor m1-demo declare_expect 0 item:crate-aeolian-1 MOVED_TO location:depot-milazzo declare_expect 0 location:depot-milazzo STOCKED_AT item:crate-aeolian-1 declare_expect 0 job:freight-run-2 REQUIRES item:crate-aeolian-2 \ --valid-from 2026-12-01T00:00:00Z --actor m1-demo # The honest refusals: lanes no adapter ever measured. The rows stay. declare_expect 1 place:milazzo CONTAINS asset:depot-milazzo declare_expect 1 geo:usgs:quakes:usgs:us7000txgq CAUSES job:freight-run-1 say ""
+
+OBJECT Ω-4ee227894742
+KIND document
+The "check your work" pass for this session: what the checks said, what is queued (fixes + improvements), what integration paths are open, and what is planned but must wait (GUI lane handover; automatic note→claim extraction, which is refused by design). Written from tool output, not from memory.
+
+OBJECT Ω-82b268245bd7
+KIND document
+`physis declare <source> <PREDICATE> <target> [--valid-from <RFC3339>] [--actor <name>]` appends one `rel|PRED|source|target` observation through `append_observation` (lock/seq path — ends the hand-append scaffolding), source `host`, `produced_by: physis declare`, optional temporal body in the existing declared-validity shape (#97/`27661a9c9` contract). Admission stays where RAU put it: the fold's `try_admit_edge` boundary decides; a lane-refused declaration is a typed diagnostic + the row stays in the log as a named contradiction, never a silent drop. No new admission logic.
+
+OBJECT Ω-f753485657e5
+KIND document
+Both fold into edges with the declaring row as provenance. The refused originals stay in the log as the record of what was declared and why it was not admitted — which is the demo's point, not a workaround to hide.
+
+OBJECT Ω-bda192de2b44
+KIND document
+5. Exit-code semantics for `selftest` (decided here, so the gate is checkable)

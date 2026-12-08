@@ -1,0 +1,35 @@
+OBJECT Ω-447bb6306b0e
+KIND file
+docs/quarry/physis-pro/docs/MVP_DEMO.md
+
+OBJECT Ω-b5848eb871b4
+KIND document
+then type: what does this project do? / where is retrieval implemented? /
+
+OBJECT Ω-35c40ade3132
+KIND document
+--- name: physis-exploring description: "Use when the user asks how code works, what an unfamiliar module does, where a feature lives, or wants the architecture of a repository. Examples: \"How does X work?\", \"Where is the cache implemented?\", \"Explain this module\", \"What calls this function?\"" ---
+
+OBJECT Ω-ef60a1d5588c
+KIND document
+So the paging mechanism is already implemented server-side. What is missing is client-side: opencode advertises `tools/list` once and does not re-list, so a model cannot be offered a tool it learned about from `describe`. Building `physis.describe` again would not change that.
+
+OBJECT Ω-65e86dc5adbe
+KIND document
+What it does not claim: `terminal.run` / `physis.terminal.run` still declare no postcondition in their own schema, and no MCP tool gained one. Step 3 (the `Capability` registry) is still not justified — see the plan.
+
+OBJECT Ω-26a9085508e0
+KIND document
+`physis-service` is the HTTP surface praxis already calls; its table is derived from the client and each row carries a tier. This is the one surface that already records what it *does not* answer (`NeedsConcepts` / `Absent` return 501 with a reason) — the practice the rest of this manifest copies.
+
+OBJECT Ω-2870f95f4291
+KIND document
+3. **Coverage is asserted where it is cheapest and nowhere else.** `tests/invariants/docs_freshness.rs` pins the MCP tool count, the crate count and the HUD tab count across the docs — good, and reused as-is. It counts definitions; it does **not** check that every definition has a dispatch arm. That is the one real gap found by reading, and it is a classic silent break: add a `def(...)`, forget the `=>` arm, and the tool appears in `tools/list` then errors at call time.
+
+OBJECT Ω-26347ded2a37
+KIND document
+Approval is what separates the second row from the third, and it is where the human belongs: the machine proposes and measures the variance, the person or a second model adjudicates. That is not a fallback for a weak method — see below, it is what the field found too.
+
+OBJECT Ω-0e33dfb07406
+KIND document
+| Pane | Tool | Verified answer | |---|---|---| | World tree | `physis.observe` | `{files:83, dirs:2, observations:6…}` | | World tree (kinds) | `physis.relate_query` `MATCH (n) RETURN n.kind, count(*)` | works after export | | Observations tail | `physis.history` `{limit:40}` | newest-first rows | | Boot logbook (discovery) | `physis.history` `{query:"boot of machine"}` | 1 row (current boot) | | Boot logbook (detail) | `physis.subject` `{subject:"boot:<id>"}` | 1 row | | Machine fields | `physis.values` `{subject:"machine:<id>"}` | host=air, kernel=7.3.4 |

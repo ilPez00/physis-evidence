@@ -1,0 +1,218 @@
+[
+ {
+  "task": 2,
+  "condition": "A1",
+  "choice_raw": "document:docs/quarry/physis-pro/docs/MVP_DEMO.md::h239",
+  "mapped": "document:docs/quarry/physis-pro/docs/MVP_DEMO.md::h239",
+  "secs": 16.1,
+  "reply_tail": "document:docs/quarry/physis-pro/docs/MVP_DEMO.md::h239\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 2,
+  "condition": "A2",
+  "choice_raw": "document:docs/plans/2026-10-02-research-loop-dumb-agents.md::734",
+  "mapped": "document:docs/plans/2026-10-02-research-loop-dumb-agents.md::734",
+  "secs": 12.1,
+  "reply_tail": "document:docs/plans/2026-10-02-research-loop-dumb-agents.md::734\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 2,
+  "condition": "B2",
+  "choice_raw": "\u03a9-0e33dfb07406",
+  "mapped": "document:docs/plans/2026-12-04-tui-m1-completion.md::35",
+  "secs": 8.1,
+  "reply_tail": "\u03a9-0e33dfb07406\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 3,
+  "condition": "A1",
+  "choice_raw": "file:docs/WORLD_MODEL_CONTRACT.md`",
+  "mapped": "file:docs/WORLD_MODEL_CONTRACT.md`",
+  "secs": 6.6,
+  "reply_tail": "`file:docs/WORLD_MODEL_CONTRACT.md`\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 3,
+  "condition": "A2",
+  "choice_raw": "symbol:crates/physis-query/src/bitemporal.rs::tx_seq_is_the_highest_observation_seq_not_now",
+  "mapped": "symbol:crates/physis-query/src/bitemporal.rs::tx_seq_is_the_highest_observation_seq_not_now",
+  "secs": 7.7,
+  "reply_tail": "symbol:crates/physis-query/src/bitemporal.rs::tx_seq_is_the_highest_observation_seq_not_now\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 3,
+  "condition": "B2",
+  "choice_raw": "\u03a9-1e3608291b25",
+  "mapped": "file:docs/WORLD_MODEL_CONTRACT.md",
+  "secs": 7.8,
+  "reply_tail": "\u03a9-1e3608291b25\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 4,
+  "condition": "A1",
+  "choice_raw": "document:docs/plans/2026-12-05-tui-workspace-globe-demo.md::13",
+  "mapped": "document:docs/plans/2026-12-05-tui-workspace-globe-demo.md::13",
+  "secs": 8.9,
+  "reply_tail": "document:docs/plans/2026-12-05-tui-workspace-globe-demo.md::13\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 4,
+  "condition": "A2",
+  "choice_raw": "document:docs/plans/2026-12-05-tui-workspace-globe-demo.md::13",
+  "mapped": "document:docs/plans/2026-12-05-tui-workspace-globe-demo.md::13",
+  "secs": 7.8,
+  "reply_tail": "document:docs/plans/2026-12-05-tui-workspace-globe-demo.md::13\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 4,
+  "condition": "B2",
+  "choice_raw": "\u03a9-99620f89c2f5",
+  "mapped": "document:docs/plans/2026-12-05-tui-workspace-globe-demo.md::13",
+  "secs": 8.9,
+  "reply_tail": "\u03a9-99620f89c2f5\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 5,
+  "condition": "A1",
+  "choice_raw": "document:scripts/demo-relate-entry.sh::110",
+  "mapped": "document:scripts/demo-relate-entry.sh::110",
+  "secs": 8.4,
+  "reply_tail": "document:scripts/demo-relate-entry.sh::110\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 5,
+  "condition": "A2",
+  "choice_raw": "document:scripts/demo-relate-entry.sh::110",
+  "mapped": "document:scripts/demo-relate-entry.sh::110",
+  "secs": 8.9,
+  "reply_tail": "document:scripts/demo-relate-entry.sh::110\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 5,
+  "condition": "B2",
+  "choice_raw": "\u03a9-5b3884a229ab",
+  "mapped": "document:scripts/demo-relate-entry.sh::110",
+  "secs": 8.4,
+  "reply_tail": "\u03a9-5b3884a229ab\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 6,
+  "condition": "A1",
+  "choice_raw": "document:docs/plans/2026-11-15-m1-demo-script.md::19",
+  "mapped": "document:docs/plans/2026-11-15-m1-demo-script.md::19",
+  "secs": 15.3,
+  "reply_tail": "document:docs/plans/2026-11-15-m1-demo-script.md::19\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 6,
+  "condition": "A2",
+  "choice_raw": "file:docs/plans/2026-11-15-m1-demo-script.md",
+  "mapped": "file:docs/plans/2026-11-15-m1-demo-script.md",
+  "secs": 8.1,
+  "reply_tail": "file:docs/plans/2026-11-15-m1-demo-script.md\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 6,
+  "condition": "B2",
+  "choice_raw": "\u03a9-5530b8f978eb",
+  "mapped": "document:docs/plans/2026-11-15-m1-demo-script.md::19",
+  "secs": 7.1,
+  "reply_tail": "\u03a9-5530b8f978eb\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 7,
+  "condition": "A1",
+  "choice_raw": "document:docs/plans/2026-12-05-memory-asof-kd-deploy.md::60",
+  "mapped": "document:docs/plans/2026-12-05-memory-asof-kd-deploy.md::60",
+  "secs": 42.3,
+  "reply_tail": "me/gio/.hermes/cache/scratch/modelside/crates/physis-reasoning/src/memory.rs failed\n\u001b[91m\u001b[1mError: \u001b[0mFile not found: /home/gio/.hermes/cache/scratch/modelside/crates/physis-reasoning/src/memory.rs\n"
+ },
+ {
+  "task": 7,
+  "condition": "A2",
+  "choice_raw": null,
+  "mapped": null,
+  "secs": 14.9,
+  "reply_tail": "r rejected permission to use this specific tool call.\n\u001b[0m\u2717 \u001b[0msed -n '1,220p' crates/physis-mcp/src/memory.rs failed\n\u001b[91m\u001b[1mError: \u001b[0mThe user rejected permission to use this specific tool call.\n"
+ },
+ {
+  "task": 7,
+  "condition": "B2",
+  "choice_raw": "std::path::Path;",
+  "mapped": "std::path::Path;",
+  "secs": 50.0,
+  "reply_tail": " \u001b[0mcd /home/gio/dev/physis-next && sed -n '1,120p' crates/physis-runtime/src/lib.rs | grep -n \"recall\" | head failed\n\u001b[91m\u001b[1mError: \u001b[0mThe user rejected permission to use this specific tool call.\n"
+ },
+ {
+  "task": 8,
+  "condition": "A1",
+  "choice_raw": null,
+  "mapped": null,
+  "secs": 300.1,
+  "reply_tail": "TIMEOUT"
+ },
+ {
+  "task": 8,
+  "condition": "A2",
+  "choice_raw": null,
+  "mapped": null,
+  "secs": 300.1,
+  "reply_tail": "TIMEOUT"
+ },
+ {
+  "task": 8,
+  "condition": "B2",
+  "choice_raw": null,
+  "mapped": null,
+  "secs": 300.2,
+  "reply_tail": "TIMEOUT"
+ },
+ {
+  "task": 9,
+  "condition": "A1",
+  "choice_raw": null,
+  "mapped": null,
+  "secs": 300.2,
+  "reply_tail": "TIMEOUT"
+ },
+ {
+  "task": 9,
+  "condition": "A2",
+  "choice_raw": null,
+  "mapped": null,
+  "secs": 300.1,
+  "reply_tail": "TIMEOUT"
+ },
+ {
+  "task": 9,
+  "condition": "B2",
+  "choice_raw": "\u03a9-ca94de099655",
+  "mapped": "document:docs/plans/2026-11-17-cross-domain-causal-demo-receipt.md::82",
+  "secs": 240.1,
+  "reply_tail": "\u03a9-ca94de099655\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 10,
+  "condition": "A1",
+  "choice_raw": "file:crates/physis-notebook/src/tests.rs",
+  "mapped": "file:crates/physis-notebook/src/tests.rs",
+  "secs": 14.1,
+  "reply_tail": "file:crates/physis-notebook/src/tests.rs\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ },
+ {
+  "task": 10,
+  "condition": "A2",
+  "choice_raw": null,
+  "mapped": null,
+  "secs": 300.1,
+  "reply_tail": "TIMEOUT"
+ },
+ {
+  "task": 10,
+  "condition": "B2",
+  "choice_raw": "\u03a9-a8a8fe4850f3",
+  "mapped": "document:docs/MCP_SURFACE.md::21",
+  "secs": 9.3,
+  "reply_tail": "\u03a9-a8a8fe4850f3\n\u001b[0m\n> plan \u00b7 big-pickle\n\u001b[0m\n"
+ }
+]

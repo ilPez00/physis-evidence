@@ -1,0 +1,35 @@
+OBJECT Ω-251dad308f68
+KIND file
+docs/plans/2026-11-15-m1-evidence-pack.md
+
+OBJECT Ω-12f591b25e58
+KIND document
+A physis world model can be exported to Cypher 25 and queried by the Relate engine, with **provenance on every node and edge** — so an answer can say which observations produced it and whether the graph is still current.
+
+OBJECT Ω-6b435c9cc9ab
+KIND document
+`tests/integration/export_relate.rs::parity_with_relate_on_the_fixed_question_set` writes physis's Cypher, **loads it into a real `relate` database**, and asserts both engines answer a fixed question set identically. Verified on this host with `relate` present: **3 passed, 0 failed**. When `relate` is absent the test skips and prints that it skipped — it does not pass silently pretending to have checked.
+
+OBJECT Ω-677f7e0c90ec
+KIND document
+- No writes through the bridge (open_read_only; the world model is the only writable truth). - No auto-refresh, no export-on-serve-startup, no background re-export. - No Cypher translation layer — physis does not interpret Cypher; relate does. No second graph model: the projection is export-relate's mapping, unchanged. - The parity gate (PR #94) stays as it is; a crate-driven parity variant is a possible follow-up, not this design.
+
+OBJECT Ω-5530b8f978eb
+KIND document
+- `apps/physis-cli/src/export_relate.rs` — `export_relate(&Snapshot, &ExportOpts) -> (script, report)`, the Cypher 25 emitter. - `physis export-relate <out.rl> [--serve]` — materializes via the `relate` 1.0.1 crate. - `physis serve --stdio` with the `physis.relate_query` tool — read-only Cypher over the projection, every answer carrying its manifest and `stale_by_seqs`. - The recorded live journey (2026-11-14): `observe` → `export-relate --serve` → `serve --stdio` → MATCH returned 2 rows, manifest seq 8, `stale_by_seqs: 0`. That run was against a **live** NAS world; this plan reproduces the same shape against a committed fixture.
+
+OBJECT Ω-3942b6f3373c
+KIND document
+`physis export-relate` writes a Cypher 25 script for a `.rl` store, but the only way to query it is the separate `relate` CLI. An MCP client (the HUD, an agent, the praxis webapp) cannot ask the graph a question through the server it already talks to. The projection exists; the query path does not.
+
+OBJECT Ω-b3c4021d4ed3
+KIND document
+- `physis cypher` node queries with `WHERE … CONTAINS` searched only the alphabetical first page of objects, so a symbol past page one could never match. Node queries now route through `physis.search` (edge queries already did) and fall back to the list only when there is no usable `WHERE`.
+
+OBJECT Ω-8afd6570a5a3
+KIND document
+Decision: emit Cypher, do not link the engine
+
+OBJECT Ω-82cfe18e45fd
+KIND document
+Relate **is** a Rust crate (relate 1.0.1, Apache 2.0, rust-version 1.88): `Database::open_read_only(path)`, `conn.query(cypher) -> QueryResult` with `rows: Vec<Vec<Value>>` and stats. The engine compiles into the process — no server, no subprocess, no second store to operate. physis embeds it.
