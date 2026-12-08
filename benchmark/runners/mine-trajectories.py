@@ -14,10 +14,12 @@ Self-test mode (--self-test): synthetic corpus with one planted
 pattern; asserts the miner finds exactly it. This is the spec
 gate: deterministic on a fixed corpus.
 
-Honest corpus note: loop receipts (research/loops/*-receipt.json)
-record gates, not step sequences, so they are not minable today;
-benchmark artifacts are the minable corpus. Recording steps in
-receipts is the queued follow-up slice.
+Receipts mode (--receipts DIR): loop receipts (research/loops/
+*-receipt.json shape) that carry a `steps` list contribute those
+step signatures verbatim. Benchmark artifacts parse to 2 sections
+(search/context), below MIN_LEN, so they yield no candidates by
+construction — measured 2026-12-08 (83 artifacts, 0 candidates).
+Receipts are the spec-B corpus; steps are recorded at ship time.
 """
 from __future__ import annotations
 
@@ -90,18 +92,31 @@ def self_test() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--corpus", help="dir containing runs-* artifact dirs")
+    ap.add_argument(
+        "--receipts",
+        help="dir of *-receipt.json files with a steps list (spec-B corpus)",
+    )
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--out", help="write candidates JSON here")
     args = ap.parse_args()
     if args.self_test:
         return self_test()
-    if not args.corpus:
-        ap.error("--corpus or --self-test required")
+    if not args.corpus and not args.receipts:
+        ap.error("--corpus or --receipts required")
     seqs = []
-    for f in sorted(Path(args.corpus).glob("runs-*/*.md")):
-        sig = signature(f.read_text(errors="replace"))
-        if sig:
-            seqs.append(sig)
+    if args.corpus:
+        for f in sorted(Path(args.corpus).glob("runs-*/*.md")):
+            sig = signature(f.read_text(errors="replace"))
+            if sig:
+                seqs.append(sig)
+    if args.receipts:
+        for f in sorted(Path(args.receipts).glob("*-receipt.json")):
+            try:
+                steps = json.loads(f.read_text(errors="replace")).get("steps")
+            except (ValueError, AttributeError):
+                continue
+            if isinstance(steps, list) and steps:
+                seqs.append(tuple(str(s) for s in steps))
     cands = mine(seqs)
     payload = {"artifacts": len(seqs), "candidates": cands}
     print(json.dumps(payload, indent=2))
