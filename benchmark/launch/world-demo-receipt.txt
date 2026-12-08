@@ -1,0 +1,22 @@
+RECEIPT — world-demo.sh, run on omo against live feeds, physis 1.10.0 (2026-12-08)
+======================================================================
+== world: /tmp/physis-world-q2z0
+== 1. ingest live feeds (bounded fetch, honest receipts)
+usgs/quakes: parsed 226 · accepted 226 · refused 0 · 161393 bytes · sha 3cc219913cd9
+ecb-fx/fx: parsed 1 · accepted 1 · refused 0 · 70 bytes · sha 4f4bed0b6cdb
+celestrak/sats: parsed 12 · accepted 12 · refused 0 · 2016 bytes · sha 7cba6246d393
+open-meteo/weather: parsed 1 · accepted 1 · refused 0 · 370 bytes · sha 28dea708a86e
+== 2. the cadence floor is declared, and refusing to hammer a source is the default
+Error: cadence: last live fetch of https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD was 2s ago, the declared minimum for ecb-fx/fx is 3600s; use --from-cache to replay the pinned payload
+   (parse-and-receipt without touching the log:)
+ecb-fx/fx: parsed 1 · accepted 0 · refused 0 · 70 bytes · sha 4f4bed0b6cdb · dry-run (log untouched)
+== 3. read a fact back with its receipt
+SUBJECT geo:usgs:quakes:usgs:ci41587112 — 1 row(s) at head
+  #0 [connector:usgs] geo:usgs:quakes:usgs:ci41587112
+      {"id":"usgs:ci41587112","layer":"quakes","lat":33.48117,"lon":-116.45367,"seq":0,"observed_at":"2026-12-08T08:38:52.170Z","freshness_secs":1164,"label":"M1.6 22 km ESE of Anza, CA"}
+== 4. the refusal: a topic no source covers
+no match for "where is the kpop idol database implemented" — nothing in this world's evidence names these terms; treat the answer as UNKNOWN, not as a list of files.
+== 5. export the multi-domain world as a provenance graph
+export-relate
+== world.cypher: /tmp/physis-world-q2z0/world.cypher
+== every node in that file carries evidence_seqs
