@@ -160,3 +160,10 @@ retrieval, query, workflow), the security matrix, and what is verified so
 far. Short version: Gortex knows what the code *is*; this knows what anyone
 *claimed, observed, or verified* about it. They compose; they do not
 compete.
+
+## RealityPatch v0
+
+The change-infrastructure protocol — a versioned patch object that carries
+one consequential operation end to end and proves what happened: the
+spec is [`spec/realitypatch-v0.md`](spec/realitypatch-v0.md); the
+reference implementation is gate-green in the engine.
