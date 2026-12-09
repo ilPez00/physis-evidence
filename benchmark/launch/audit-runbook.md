@@ -5,7 +5,7 @@ days · delivered on the customer's machine or a private workspace — their
 data never leaves it. The price is a proposed experiment, not a validated
 number; a contract sets the real one.
 
-Companion documents: [positioning](positioning.md) ·
+Companion documents: [positioning](positioning.md) · [rehearsal receipt](audit-rehearsal.md) ·
 [RealityPatch v0 spec](../spec/realitypatch-v0.md)
 
 ---
