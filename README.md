@@ -2,16 +2,17 @@
 
 > **Benchmark scoreboard (pre-registered, mechanically scored):** [benchmark/scoreboard.html](https://ilpez00.github.io/physis-evidence/) · **The engine (Apache-2.0):** [github.com/ilPez00/physis-engine](https://github.com/ilPez00/physis-engine)
 
-**Two crates, one idea:** every fact anyone (human, agent, sensor) reports
+**Three crates, one idea:** every fact anyone (human, agent, sensor) reports
 becomes an append-only observation with a sequence number and provenance.
 Corrections never delete anything — they supersede. The world is the
 *deterministic fold* of that log, so the same bytes always rebuild the same
 state, and every answer can cite the exact observations it came from.
 
 This is the core of [Physis](https://github.com/ilPez00/physis-next)
-(private, larger engine): the observation model (`physis-kernel`) and the
-append-only store (`physis-store`) — 172 tests, Apache-2.0, no database, no
-server, no LLM.
+(private, larger engine): the observation model (`physis-kernel`), the
+append-only store (`physis-store`) and the shared runtime knobs + `Env`
+provider (`physis-config`) — 172 tests, Apache-2.0, no database, no server,
+no LLM.
 
 ```text
 appended #0
