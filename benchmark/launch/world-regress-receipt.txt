@@ -1,0 +1,269 @@
+building the shipped feature set: cargo build -p physis-cli --features owl --bin physis
+warning: unused import: `build_snapshot`
+  --> crates/physis-query/src/living.rs:14:21
+   |
+14 | use crate::engine::{build_snapshot, Snapshot};
+   |                     ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `anyhow::Result`
+  --> crates/physis-patch/src/lib.rs:17:5
+   |
+17 | use anyhow::Result;
+   |     ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Path`
+  --> crates/physis-patch/src/engine.rs:10:17
+   |
+10 | use std::path::{Path, PathBuf};
+   |                 ^^^^
+
+asking the binary whether closure folds: /home/gio/ff-bench/main-src6/target/debug/physis
+PASS /home/gio/ff-bench/main-src6/target/debug/physis: closure folds: a CALLS c weakened, support [1, 2, 3, 4] -> [3, 4]
+
+PASS empty-world: status: expected 'connected…', actual 'connected · 0 rows · 0 subjects · 0 links · full graph: 0 objects'
+PASS empty-world: status not error: expected False, actual False
+PASS empty-world: subjects: expected '0', actual '0'
+PASS empty-world: rows: expected '0', actual '0'
+PASS empty-world: withheld: expected '0', actual '0'
+PASS empty-world: nav connection popover opens: expected True, actual {'open': True, 'engine': True, 'token': 'nav-tok', 'label': 'internal · token'}
+PASS empty-world: nav engine mirrors the header: expected True, actual {'open': True, 'engine': True, 'token': 'nav-tok', 'label': 'internal · token'}
+PASS empty-world: nav token writes through: expected 'nav-tok', actual {'open': True, 'engine': True, 'token': 'nav-tok', 'label': 'internal · token'}
+PASS empty-world: nav label states the clearance: expected 'internal ·', actual {'open': True, 'engine': True, 'token': 'nav-tok', 'label': 'internal · token'}
+PASS 30k-log: status connected: expected 'connected…', actual 'connected · 25,000 rows · 25000 subjects · 0 links · recent window · full graph: 0 objects'
+PASS 30k-log: recent window rows: expected '25000', actual '25000'
+PASS 30k-log: recent window tag: expected True, actual True
+PASS 30k-log: full log rows: expected '30000', actual '30000'
+PASS 30k-log: full log tag: expected True, actual True
+PASS 30k-log: DOM window bounded: expected '<80 nodes', actual 21
+PASS 30k-log: row store outside the render path: expected 30000, actual 30000
+PASS 30k-log: older paging moves past the window: expected '< 29800', actual 29708
+PASS 30k-log: newer paging returns: expected 30000, actual 30000
+PASS 30k-log: any loaded seq is addressable: expected '777', actual '777'
+PASS 30k-log: drawer loads the body on demand: expected 'body of row 777', actual '\n    #777\n      2026-01-01T00:12:57+00:0…\n      11mo ago\n    scan\n      s/000777\n    \n    \n    row 7'
+PASS 30k-log: cancel control shown during the crawl: expected True, actual True
+PASS 30k-log: cancel reports the stop: expected True, actual 'full-log crawl cancelled · 5,000 of #30,000 rows loaded — Refresh or Full log to resume'
+PASS 30k-log: cancel keeps the rows already loaded: expected '0 < rows < 30000', actual 5000
+PASS 30k-log: cancel control hides afterwards: expected True, actual True
+PASS 1k-graph: status connected: expected 'connected…', actual 'connected · 1,000 rows · 1000 subjects · 1000 links · full graph: 0 objects'
+PASS 1k-graph: subjects: expected '1000', actual '1000'
+PASS 1k-graph: links: expected '1000', actual '1000'
+PASS hydrate: status connected: expected 'connected…', actual 'connected · 2,406 rows · 1204 subjects · 1200 links · full graph: 1,204 objects'
+PASS hydrate: progress counter advanced: expected '>0', actual 1204
+PASS hydrate: snapshot has objects: expected '>0', actual 1204
+PASS hydrate: crawl fetched batches: expected '>0', actual 7
+PASS hydrate: all objects marked loaded: expected 1204, actual 1204
+PASS hydrate: idle poll re-crawls nothing: expected 7, actual 7
+PASS hydrate: click expands one hop: expected '1 expanded node', actual {'id': 'file:src/m0.rs', 'expanded': 1, 'selected': 'file:src/m0.rs'}
+PASS hydrate: expansion selects the clicked node: expected 'clicked node selected', actual {'id': 'file:src/m0.rs', 'expanded': 1, 'selected': 'file:src/m0.rs'}
+PASS hydrate: a recorded edge is in view: expected 'an edge', actual {'a': 'file:src/m0.rs', 'b': 'symbol:src/m0.rs::f0'}
+PASS hydrate: path highlight between two nodes: expected '>=2 nodes', actual {'path': 2, 'pick': False}
+PASS hydrate: path mode exits on the second click: expected False, actual {'path': 2, 'pick': False}
+PASS hydrate: minimap drawn: expected 'sized minimap naming its nodes', actual {'w': 148, 'h': 96, 'label': 'Minimap: 162 nodes; click to recentre'}
+PASS hydrate: cancel reports: expected True, actual 'cancelling graph crawl…'
+PASS hydrate: rows survive cancel: expected '>0', actual '2406'
+PASS asof: head rows: expected '1000', actual '1000'
+PASS asof: DOM window bounded: expected '<60 nodes', actual 21
+PASS asof: row store outside the DOM: expected 1000, actual 1000
+PASS asof: window starts at the newest row: expected '1000', actual '1000'
+PASS asof: seq is addressable in the window: expected '500', actual {'seq': '500', 'focused': True}
+PASS asof: seq jump focuses the row: expected True, actual {'seq': '500', 'focused': True}
+PASS asof: j moves to the older row: expected '499', actual '499'
+PASS asof: k moves back to the newer row: expected '500', actual '500'
+PASS asof: Enter selects the focused row: expected 500, actual 500
+PASS asof: rows at cut: expected '500', actual '500'
+PASS asof: cut label: expected '#500', actual '#500'
+PASS deep-link: full log honoured: expected True, actual 'connected · 500 rows · 500 subjects · 0 links · full log'
+PASS deep-link: as-of honoured: expected '500', actual '500'
+PASS deep-link: cut label: expected '#500', actual '#500'
+PASS deep-link: url keeps asof: expected True, actual '?clearance=internal&asof=500&full=1'
+PASS deep-link: url keeps full: expected True, actual '?clearance=internal&asof=500&full=1'
+PASS deep-link: url follows the cut: expected True, actual '?clearance=internal&asof=750&full=1'
+PASS parity: page rendered a context packet: expected True, actual 'Effective valuesbytesseq 536fnvseq 58aa4c6f325a189c7Context packet90/800 tok\n      depends onnone recorded\n      used bysymbol:src/a.rs::alpha --CALLS--> symbol'
+PASS parity: same object: expected 'file:src/a.rs', actual 'file:src/a.rs'
+PASS parity: same budget: expected 800, actual 800
+PASS parity: same token count: expected 90, actual 90
+PASS parity: packet is not empty: expected True, actual 90
+PASS focus: absent focus is stated: expected 'none set by any surface', actual 'shared focus · none set by any surface'
+PASS focus: workbench wrote one focus event: expected 'file:src/a.rs', actual 'file:src/a.rs'
+PASS focus: console reads the workbench's focus: expected 'shared focus · file:src/a.rs (from workbench, #N)', actual 'shared focus · file:src/a.rs (from workbench, #16)'
+PASS focus: adopted as the console's selection: expected 'file:src/a.rs', actual 'file:src/a.rs'
+PASS focus: console writes the shared focus: expected 'shared focus · file:src/a.rs (from world, #N)', actual 'shared focus · file:src/a.rs (from world, #17)'
+PASS focus: the latest event is the console's: expected 'world', actual 'world'
+PASS focus: same object across surfaces: expected 'file:src/a.rs', actual 'file:src/a.rs'
+PASS focus: the world knows the focused id: expected True, actual True
+PASS actions: the workbench offers the panel: expected True, actual '#hereId present'
+PASS actions: six actions for a known object: expected 6, actual 6
+PASS actions: the status counts what is usable: expected 'N of 6 usable', actual '5 of 6 usable'
+PASS actions: read-only actions are buttons: expected '>=3 buttons', actual ['Inspect this object', 'Read it through a use', 'Read what was observed about it']
+PASS actions: mutating actions are described, never offered: expected '2 described, 0 as buttons', actual ['\n        Focus it for every surface\n    ', '\n        Re-observe the tree\n        obs']
+PASS actions: a read action runs from the panel: expected 'ran physis.<tool>', actual 'ran physis.object.inspect'
+PASS actions: an unknown id says so instead of inventing actions: expected 'unverified', actual '2 of 6 usable · the world does not know this id'
+PASS actions: explaining writes nothing: expected True, actual 3107
+PASS clearance/actions: the engine answers instead of 403: expected 'a receipt', actual '0 of 6 usable · nothing about this id was read · 6 withheld by clearance · your clearance internal'
+PASS clearance/actions: six rows for an id the caller cannot read: expected 6, actual 6
+PASS clearance/actions: the status counts what is withheld: expected '6 withheld by clearance', actual '0 of 6 usable · nothing about this id was read · 6 withheld by clearance · your clearance internal'
+PASS clearance/actions: the status names the caller's own clearance: expected 'your clearance internal', actual '0 of 6 usable · nothing about this id was read · 6 withheld by clearance · your clearance internal'
+PASS clearance/actions: nothing about the id was read: expected 'nothing about this id was read', actual '0 of 6 usable · nothing about this id was read · 6 withheld by clearance · your clearance internal'
+PASS clearance/actions: no withheld action is offered: expected 0, actual 0
+PASS clearance/actions: every row says why it is withheld: expected '6 rows naming the world gate', actual ['Inspect this object not reported: the world is above your clearance · changes nothing (reads the object) · clearance: your clearance internal does not cover this world (secret)', 'Read it through a use not reported: the world is above your clearance · changes nothing (reads, and reports what it excludes) · clearance: your clearance internal does not cover this world (secret)']
+PASS clearance/actions: a withheld row does not claim the id is unknown: expected 'no invented verdict', actual []
+PASS clearance/actions: explaining writes nothing: expected True, actual 3192
+PASS clearance/actions: a covering actor gets its actions back: expected '>=3 buttons', actual {'status': '5 of 6 usable · your clearance secret', 'buttons': 3}
+PASS clearance/actions: and nothing is withheld for it: expected 'no withheld clause', actual '5 of 6 usable · your clearance secret'
+PASS navigation: the world is observed: expected True, actual 16
+PASS navigation: the gesture moved the view: expected 'zoom/pan changed', actual {'zoom': 1.3310000000000004, 'panX': -350.00292275107813, 'panY': -377.88462309753754, 'selected': 'file:src/a.rs'}
+PASS navigation: the selection is untouched: expected 'file:src/a.rs', actual {'zoom': 1.3310000000000004, 'panX': -350.00292275107813, 'panY': -377.88462309753754, 'selected': 'file:src/a.rs'}
+PASS navigation: nothing was appended: expected 16, actual 16
+PASS declare: enabled on a live selection: expected False, actual False
+PASS declare: receipt rendered verbatim: expected 'receipt json with the claim', actual '{\n  "detail": "no cited SUPPORTS edge from the first to the second; absence is not refutation",\n  "rows": [],\n  "state": "no_evidence"\n}'
+PASS declare: status names a verdict: expected 'a named verdict', actual 'no_evidence — no cited SUPPORTS edge from the first to the second; absence is not refutation'
+PASS declare: evidence-only verdict still verbatim: expected 'receipt json', actual '{\n  "detail": "no cited EQUIVALENT_TO edge from the first to the second; absence is not refutation",\n  "rows": [],\n  "state": "no_evidence"\n}'
+PASS retract: preview writes nothing: expected 'a preview with written:false and a digest', actual '{\n  "affected": 0,\n  "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",\n  "from": 1,\n  "lost": [],\n  "operation": "retract",\n  "retra'
+PASS retract: preview names the counterfactual: expected 'affected · lost · nothing written', actual '0 affected · 0 lost · nothing written'
+PASS retract: record without a reason is refused: expected 'a named refusal', actual 'reason and actor are required'
+PASS retract: record lands with the digest: expected 'a written record', actual '{\n  "at": "2026-12-09T06:18:07.172746428+00:00",\n  "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",\n  "from": 1,\n  "operation": "re'
+PASS retract: status names the record: expected 'record #N', actual 'retracted as record #16'
+PASS retract: the fold moves (row out, retraction record in): expected 'row count moves', actual '16 -> 17'
+PASS revoke: preview finds the record, writes nothing: expected 'found, not yet revoked, nothing written', actual '{\n  "already_revoked": false,\n  "found": true,\n  "operation": "revoke",\n  "revoke": 16,\n  "written": false\n}'
+PASS revoke: preview names what it saw: expected 'found · nothing written', actual 'retraction record found · nothing written'
+PASS revoke: the withdrawal lands: expected 'a written withdrawal', actual '{\n  "at": "2026-12-09T06:18:07.778656644+00:00",\n  "operation": "revoke",\n  "record": 17,\n  "revoked": 16,\n  "written": true\n}'
+PASS revoke: status names the withdrawal: expected 'revoked as record #N — the rows return', actual 'revoked as record #17 — the rows return to the fold'
+PASS revoke: the fold moves again (row back, withdrawal recorded): expected 'row count moves', actual '17 -> 18'
+PASS viewspec: the four registry components are offered: expected 'the closed component set', actual ['dependency_graph', 'observation_timeline', 'exclusion_list', 'retraction_inspector']
+PASS viewspec: the three declared actions are offered: expected 'the closed action set', actual ['inspect', 'propose', 'verify']
+PASS viewspec: role refusal collected verbatim: expected 'the role_not_declared label', actual 'REFUSED — every refusal, never just the first:component `retraction_inspector` cannot read role `behaviour`unknown component `telemetry_grid`: no registry row backs it'
+PASS viewspec: unknown component collected alongside it: expected 'the unknown_component label', actual 'REFUSED — every refusal, never just the first:component `retraction_inspector` cannot read role `behaviour`unknown component `telemetry_grid`: no registry row backs it'
+PASS viewspec: a valid spec serializes: expected 'the serialized spec', actual '{\n  "focus": "file:src/a.rs",\n  "role": "evidence",\n  "layout": "investigation",\n  "components": [\n    "retraction_inspector"\n  ],\n  "actions": [\n    "inspect"\n  ]\n}'
+PASS viewspec: the server-produced spec renders: expected 'a compiled spec from the engine', actual 'server-produced spec · layout=investigation · 1 component(s) | {\n  "actions": [\n    "inspect"\n  ],\n  "ambiguous_focus": false,\n  "claims": [],\n  "components": [\n    "retraction_inspector"\n  ],\n  "excluded": 2,\n  "focus": "f'
+PASS viewspec: the server refuses verbatim: expected "the server's refusal, verbatim", actual 'REFUSED by the registry — every refusal, verbatim: | {\n  "refusals": [\n    "component `retraction_inspector` cannot read role `behaviour`"\n  ],\n  "refused": true\n}'
+PASS viewspec: no focus is refused verbatim: expected 'the no_focus label', actual 'REFUSED — every refusal, never just the first:no focus: a spec about nothing is not a viewcomponent `retraction_inspector` cannot read role `behaviour`'
+PASS derived: the entailed edge is in the world: expected 'an a->c edge', actual {'source': 'symbol:chain.py::a', 'predicate': 'CALLS', 'target': 'symbol:chain.py::c'}
+PASS derived: the entailed edge cites its witness premises: expected '>=2 seqs', actual [7, 8]
+PASS derived: retracting the witnesses loses the entailed edge: expected '>=1 lost', actual 1
+PASS derived: the lost row names the premises that justified it: expected 'premise seqs', actual [7, 8]
+PASS derived: the Why pane renders the lost row: expected 'a lost row', actual [['lost', 'symbol:chain.py::a -[CALLS]-> symbol:chain.py::c', '7, 8']]
+PASS derived: the pane shows the premise seqs: expected '7, 8', actual '\n        verdictderived edgepremise seqs\n        \n        lost\n        symbol:chain.py::a -[CALLS]-> symbol:chain.py::c\n        7, 8\n          \n      retract 7.'
+PASS support-breakpoint: 1: expected ['weakened', '3, 4'], actual {'verdict': 'weakened', 'premises': '1, 2, 3, 4', 'survivor': 'Still supported by: 3, 4', 'empty': False, 'status': '1 affected · evidence pinned', 'pin': 'tms-v1:9bd3b52a74240f9618acbeba23939824e6249d5ea4fa2a70f76f2b5f0d0c5555'}
+PASS support-breakpoint: 3: expected ['weakened', '1, 2'], actual {'verdict': 'weakened', 'premises': '1, 2, 3, 4', 'survivor': 'Still supported by: 1, 2', 'empty': False, 'status': '1 affected · evidence pinned', 'pin': 'tms-v1:9bd3b52a74240f9618acbeba23939824e6249d5ea4fa2a70f76f2b5f0d0c5555'}
+PASS support-breakpoint: 1, 4: expected ['lost', None], actual {'verdict': 'lost', 'premises': '1, 2, 3, 4', 'survivor': None, 'empty': False, 'status': '1 affected · evidence pinned', 'pin': 'tms-v1:9bd3b52a74240f9618acbeba23939824e6249d5ea4fa2a70f76f2b5f0d0c5555'}
+PASS support-breakpoint: 5: expected ['unaffected', None], actual {'verdict': None, 'premises': None, 'survivor': None, 'empty': True, 'status': '0 affected · evidence pinned', 'pin': 'tms-v1:9bd3b52a74240f9618acbeba23939824e6249d5ea4fa2a70f76f2b5f0d0c5555'}
+PASS support-breakpoint: all four reports use one pinned cut: expected 'one evidence pin', actual ['tms-v1:9bd3b52a74240f9618acbeba23939824e6249d5ea4fa2a70f76f2b5f0d0c5555', 'tms-v1:9bd3b52a74240f9618acbeba23939824e6249d5ea4fa2a70f76f2b5f0d0c5555', 'tms-v1:9bd3b52a74240f9618acbeba23939824e6249d5ea4fa2a70f76f2b5f0d0c5555', 'tms-v1:9bd3b52a74240f9618acbeba23939824e6249d5ea4fa2a70f76f2b5f0d0c5555']
+PASS support-breakpoint: canonical observations stay unchanged: expected True, actual 750
+PASS briefing: can start without selecting a graph node: expected 'offers a visible object; no test until chosen', actual {'open': True, 'subject': None, 'offers': ['', 'symbol:m1:a', 'symbol:m1:b', 'symbol:m1:c', 'symbol:m1:d', 'symbol:m1:x', 'symbol:m1:y'], 'blocked': True}
+PASS briefing: opens with five lenses: expected 'five named lenses', actual {'open': True, 'lenses': ['Economist', 'Engineer', 'General', 'CEO', 'Statesman'], 'selected': 'Economist', 'question': 'Which observation could change the estimate I rely on?'}
+PASS briefing: a lens states its question: expected 'economist question', actual 'Which observation could change the estimate I rely on?'
+PASS briefing: names the selected object: expected 'symbol:m1:a', actual 'Selected: symbol:m1:a'
+PASS briefing: recorded facts are counted from the log: expected 'a count or an explicit absence', actual 'No direct observations in this view.'
+PASS briefing: connections are counted, not described: expected 'a count or an explicit absence', actual '3 connections shown in this view.CALLS · symbol:m1:bCALLS · '
+PASS briefing: the lens focuses one card: expected ['recorded'], actual ['recorded']
+PASS briefing: switching lens moves the focus, not the data: expected ['challenge'], actual ['challenge']
+PASS briefing: testing #1 shows the unchanged supporting path: expected '3, 4', actual ['Observation #1 left out. Across this world: 0 lost · 1 weakened · 0 still stated directly.', 'symbol:m1:a · CALLS · symbol:m1:c\n          Still supported by observations 3, 4']
+PASS briefing: testing #1 pins only on request: expected False, actual 'symbol:m1:a · CALLS · symbol:m1:c\n          Still supported by observations 3, 4'
+PASS briefing: testing #3 shows the unchanged supporting path: expected '1, 2', actual ['Observation #3 left out. Across this world: 0 lost · 1 weakened · 0 still stated directly.', 'symbol:m1:a · CALLS · symbol:m1:c\n          Still supported by observations 1, 2Evidence pin tms-v1:9bd3b52a74240f9618acbeba23939824e6249d5ea4fa2a70f76f2b5f0d0c5555']
+PASS briefing: testing #3 pins only on request: expected True, actual 'symbol:m1:a · CALLS · symbol:m1:c\n          Still supported by observations 1, 2Evidence pin tms-v1:9bd3b52a74240f9618acbeba23939824e6249d5ea4fa2a70f76f2b5f0d0c5555'
+PASS briefing: changing object discards even an in-flight result: expected 'no previous result', actual 'Run a test to see which conclusions keep their support.'
+PASS briefing: unaffected conclusion is not evidence of safety: expected 'unaffected with limit stated', actual 'Observation #5 left out. Across this world: No derived conclusion was affected in this test. That is not proof of safety.'
+PASS briefing: historical view cannot run a live test: expected 'disabled on history', actual [True, 'You are viewing history. Return to Live to test today’s evidence.']
+PASS briefing: the challenge writes nothing: expected True, actual 750
+PASS briefing: fits a 360px viewport without horizontal overflow: expected 'dialog fits viewport', actual [324, 324, 360]
+PASS briefing: closes back to the console: expected True, actual True
+PASS briefing-veneto: the reader can choose the recorded observation: expected '47 and 50 offered', actual ['50', '49', '48', '47']
+PASS briefing-veneto: an observation is named by its year, not its id: expected 'year labels', actual ['#50 · 2025 · 961176595', '#49 · 2024 · 844962311', '#48 · 2023 · 862698925', '#47 · 2022 · 859322210']
+PASS briefing-veneto: without the casefile the claim stays invisible: expected 'unaffected, no claim:C9', actual ['Observation #47 left out. Across this world: No derived conclusion was affected in this test. That is not proof of safety.', 'No weakened conclusion with remaining support was reported.']
+PASS briefing-veneto: the linked casefile names the lost conclusion: expected '1 lost, claim:C9', actual ['Observation #47 left out. Across this world: 1 lost · 0 weakened · 0 still stated directly.', 'No weakened conclusion with remaining support was reported.Lost support: claim:C9 · DERIVED_FROM · ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS.Casefile veneto-casefile.json: 20 of 23 claims linked as counterfactual premises. Not tested: C21, C22, C23.']
+PASS briefing-veneto: the link is reported, not assumed: expected '20 of 23 claims linked', actual 'M · ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS.Casefile veneto-casefile.json: 20 of 23 claims linked as counterfactual premises. Not tested: C21, C22, C23.'
+PASS briefing-veneto: the unlinked growth claim is named as untested: expected 'Not tested: C21', actual 'ted.Lost support: claim:C9 · DERIVED_FROM · ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS.Casefile veneto-casefile.json: 20 of 23 claims linked as counterfactual premises. Not tested: C21, C22, C23.'
+PASS briefing-veneto: editing the casefile clears the previous conclusion: expected 'no old result', actual [True, 'Run a test to see which conclusions keep their support.']
+PASS briefing-veneto: missing casefile refuses without reviving old support: expected 'refusal, no old result', actual ['Test unavailable: cannot resolve casefile missing-pilot-case.json: No such file or directory (os error 2)', 'Run a test to see which conclusions keep their support.']
+PASS briefing-veneto: the test writes nothing: expected True, actual 20444
+PASS support: the fixture folds an edge: expected '>=1 edge', actual 1
+PASS support: an edge endpoint is selectable: expected 'an edge', actual {'source': 'file:file:b.py', 'target': 'symbol:file:a.py', 'predicate': 'IMPORTS'}
+PASS support: the inspector lists the edge with a retract action: expected 'IMPORTS', actual '→ IMPORTS\n          symbol:file:a.py\n          retract'
+PASS support: the branch is evaluated: expected 'N candidate(s)', actual '2 candidate(s) · retracting IMPORTS'
+PASS support: the caption names what the edge rests on: expected True, actual '\n      rankbranchentitiesedgesscenario?\n      \n      #1\n      canonical\n      +0/−0\n      +0/−0\n      7363418729060762000\n      0\n    \n      #2\n      suppress s'
+PASS support: retracting it removes the edge: expected 'an edges-removed row', actual [['#1', 'canonical', '+0/−0', '+0/−0', '7363418729060762000', '0'], ['#2', 'suppress seq 3', '+0/−2', '+0/−1', '18376145423238439000', '1']]
+PASS whatif: a subject is selectable: expected 'an id', actual 's/000001'
+PASS whatif: the served page is the built page: expected True, actual 'stale binary? rebuild physis-mcp (include_str! of the World Console)'
+PASS whatif: evaluate button enables on selection: expected True, actual True
+PASS whatif: engine answered: expected '2 candidate(s)', actual '2 candidate(s)'
+PASS whatif: canonical baseline present: expected True, actual ['canonical', 'suppress seq 1']
+PASS whatif: suppressed branch present: expected True, actual ['canonical', 'suppress seq 1']
+PASS whatif: the redundant full-branch row is not listed: expected True, actual ['canonical', 'suppress seq 1']
+PASS whatif: the branch does not reuse the canonical scenario id: expected 'two distinct ids', actual {'canonical': '6325666191398715000', 'suppress seq 1': '5864280062197680000'}
+PASS whatif: every listed branch is a distinct premise: expected 'distinct ids', actual {'canonical': '6325666191398715000', 'suppress seq 1': '5864280062197680000'}
+PASS whatif: the panel says nothing was written: expected True, actual '\n      rankbranchentitiesedgesscenario?\n      \n      #1\n      canonical\n      +0/−0\n      +0/−0\n      632566619139871500'
+PASS whatif: effective time is stated: expected True, actual '\n      rankbranchentitiesedgesscenario?\n      \n      #1\n      canonical\n      +0/−0\n      +0/−0\n      632566619139871500'
+PASS whatif: canonical rows unchanged: expected '60', actual '60'
+PASS whatif: why answered over the range: expected 'N affected', actual '0 affected'
+PASS whatif: why names the retraction: expected True, actual 'no derived conclusion cited that range.retract 1..=1: 0 derived edge(s) affected —\n        0 lost, 0 weakened,\n        0'
+PASS whatif: why is a counterfactual too: expected True, actual 'no derived conclusion cited that range.retract 1..=1: 0 derived edge(s) affected —\n        0 lost, 0 weakened,\n        0 stated outright, 0 unchanged.\n        C'
+PASS whatif: why kept the comparison table: expected True, actual True
+PASS veneto: the real world is served: expected '>=51 rows', actual '51'
+PASS veneto: the page is the built page: expected True, actual 'stale binary? rebuild physis-cli (include_str! of the World Console)'
+PASS veneto: why enables on selection: expected True, actual True
+PASS veneto: the retraction is answered: expected 'N affected', actual '1 affected'
+PASS veneto: the linked casefile is named: expected '20 of 23 claim(s) linked', actual '\n        verdictderived edgepremise seqs\n        \n        lost\n        claim:C9 -[DERIVED_FROM]-> ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS\n        47\n   '
+PASS veneto: claim:C9 is the conclusion that loses support: expected 'claim:C9', actual '\n        verdictderived edgepremise seqs\n        \n        lost\n        claim:C9 -[DERIVED_FROM]-> ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS\n        47\n          \n      casefile veneto-casefile.j'
+PASS veneto: the LOST row cites its premise: expected 'LOST ... 47', actual '\n        verdictderived edgepremise seqs\n        \n        lost\n        claim:C9 -[DERIVED_FROM]-> ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS\n        47\n          \n      casefile veneto-casefile.j'
+PASS veneto: the answer is still a counterfactual: expected True, actual '\n        verdictderived edgepremise seqs\n        \n        lost\n        claim:C9 -[DERIVED_FROM]-> ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS\n        47\n   '
+PASS veneto: only C9 loses support when #47 is removed: expected [['lost', 'claim:C9 -[DERIVED_FROM]-> ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS', '47']], actual [['lost', 'claim:C9 -[DERIVED_FROM]-> ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS', '47']]
+PASS veneto: only C10 loses support when #48 is removed: expected [['lost', 'claim:C10 -[DERIVED_FROM]-> ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS', '48']], actual [['lost', 'claim:C10 -[DERIVED_FROM]-> ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS', '48']]
+PASS veneto: explicit discard is available: expected True, actual True
+PASS veneto: discard clears only the preview and ignores late replies: expected {'panes': [[True, ''], [True, '']], 'fields': ['', '', ''], 'selectionKept': True, 'status': 'Preview discarded.', 'previewCalls': ['physis.tms']}, actual {'panes': [[True, ''], [True, '']], 'fields': ['', '', ''], 'selectionKept': True, 'status': 'Preview discarded.', 'previewCalls': ['physis.tms']}
+PASS veneto: a fresh preview works after discard: expected [['lost', 'claim:C9 -[DERIVED_FROM]-> ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS', '47']], actual [['lost', 'claim:C9 -[DERIVED_FROM]-> ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS', '47']]
+PASS veneto: canonical rows unchanged: expected '51', actual '51'
+PASS veneto: the observation log is byte-identical: expected '5be3cdaea68a0b7fd5082df0a0e0294661ed463cda906b62a57e4ce7591df603', actual '5be3cdaea68a0b7fd5082df0a0e0294661ed463cda906b62a57e4ce7591df603'
+PASS pin: actual C9 report: expected 'C9 pinned', actual [False, '1 affected · evidence pinned', '\n        verdictderived edgepremise seqs\n        \n        lost\n        claim:C9 -[DERIVED_FROM]-> ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS\n        47\n          \n      casefile veneto-casefile.json: 20 of 23 claim(s) linked as counterfactual premises, 3 skipped.retract 47..=47: 1 derived edge(s) affected —\n        1 lost, 0 weakened,\n        0 stated outright, 0 unchanged.\n        Counterfactual: the canonical log was not modified.']
+PASS pin: compare a second premise against the same evidence: expected 'C10 pinned', actual [False, '1 affected · evidence pinned', '\n        verdictderived edgepremise seqs\n        \n        lost\n        claim:C10 -[DERIVED_FROM]-> ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS\n        48\n          \n      casefile veneto-casefile.json: 20 of 23 claim(s) linked as counterfactual premises, 3 skipped.retract 48..=48: 1 derived edge(s) affected —\n        1 lost, 0 weakened,\n        0 stated outright, 0 unchanged.\n        Counterfactual: the canonical log was not modified.']
+PASS pin: a whitespace-only casefile edit hides the old result: expected 'hidden refusal', actual [True, 'refused: preview evidence changed', '']
+PASS pin: casefile refusal leaves log byte-identical: expected True, actual 20444
+PASS pin: discard permits explicit recapture: expected 'fresh C9 report', actual [False, '1 affected · evidence pinned', '\n        verdictderived edgepremise seqs\n        \n        lost\n        claim:C9 -[DERIVED_FROM]-> ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS\n        47\n          \n      casefile veneto-casefile.json: 20 of 23 claim(s) linked as counterfactual premises, 3 skipped.retract 47..=47: 1 derived edge(s) affected —\n        1 lost, 0 weakened,\n        0 stated outright, 0 unchanged.\n        Counterfactual: the canonical log was not modified.']
+PASS pin: changed observations at unchanged event revision refuse: expected 'hidden refusal', actual [True, 'refused: preview evidence changed', '']
+PASS pin: new evidence can be pinned: expected 'fresh C9 report', actual [False, '1 affected · evidence pinned', '\n        verdictderived edgepremise seqs\n        \n        lost\n        claim:C9 -[DERIVED_FROM]-> ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS\n        47\n          \n      casefile veneto-casefile.json: 20 of 23 claim(s) linked as counterfactual premises, 3 skipped.retract 47..=47: 1 derived edge(s) affected —\n        1 lost, 0 weakened,\n        0 stated outright, 0 unchanged.\n        Counterfactual: the canonical log was not modified.']
+PASS pin: only the fixture control changed the logs: expected True, actual 21250
+PASS challenge-receipt: Why? fills a visible receipt: expected 'box and button shown', actual [False, False]
+PASS challenge-receipt: the receipt parses as JSON: expected 'a JSON object', actual '{\n "physis": "challenge-receipt/v1",\n "subject": "ext:worldbank:macro:DEU:NE.IMP.GNFS.CD",\n "premise": {\n  "from": 47,\n  "to": 47\n },\n "casefile": "veneto-casef'
+PASS challenge-receipt: the receipt names its format: expected 'challenge-receipt/v1', actual 'challenge-receipt/v1'
+PASS challenge-receipt: the subject is the selection: expected 'ext:worldbank:macro:DEU:NE.IMP.GNFS.CD', actual 'ext:worldbank:macro:DEU:NE.IMP.GNFS.CD'
+PASS challenge-receipt: the premise is the retracted range: expected {'from': 47, 'to': 47}, actual {'from': 47, 'to': 47}
+PASS challenge-receipt: the casefile travels with it: expected 'veneto-casefile.json', actual 'veneto-casefile.json'
+PASS challenge-receipt: the pinned base is a tms-v1 digest: expected 'tms-v1:<64 hex>', actual 'tms-v1:ace823b074cd51d11f99c4adfa8e74753bb3f33c4400107f95e617f00b7e910a'
+PASS challenge-receipt: lost carries an edge naming claim:C9: expected 'claim:C9 on the edge', actual [('claim:C9', 'ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS')]
+PASS challenge-receipt: the engine states the conclusion as the edge source: expected 'source claim:C9', actual {'source': 'claim:C9', 'predicate': 'DERIVED_FROM', 'target': 'ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS'}
+PASS challenge-receipt: C10 is not reported for #47: expected 'no claim:C10', actual [('claim:C9', 'ext:eurostat:comext:IT:US:HS8481:VALUE_IN_EUROS')]
+PASS challenge-receipt: the receipt carries no field the engine did not return: expected 'the nine fixed fields', actual ['affected', 'casefile', 'lost', 'physis', 'premise', 'preview_base', 'subject', 'survived_as_asserted', 'weakened']
+PASS challenge-receipt: the observation log is byte-identical: expected True, actual 20444
+PASS challenge-receipt: copy says the receipt is ready: expected 'receipt ready', actual 'receipt ready'
+PASS challenge-receipt: copy leaves the report and the text in place: expected True, actual [True, '\n        verdictderived edgepremise seqs\n        \n        lost\n        claim:C9 ']
+PASS challenge-receipt: copy does not write: expected True, actual 20444
+PASS challenge-receipt: discard hides and empties the receipt: expected {'hidden': True, 'text': '', 'button': True}, actual {'hidden': True, 'text': '', 'button': True}
+PASS challenge-receipt: a fresh Why? produces a new receipt: expected 'a JSON receipt', actual '{\n "physis": "challenge-receipt/v1",\n "subject": "ext:worldbank:macro:DEU:NE.IMP.GNFS.CD",\n "premise": {\n  "from": 47,\n '
+PASS challenge-receipt: unchanged inputs reproduce the same base: expected 'tms-v1:ace823b074cd51d11f99c4adfa8e74753bb3f33c4400107f95e617f00b7e910a', actual 'tms-v1:ace823b074cd51d11f99c4adfa8e74753bb3f33c4400107f95e617f00b7e910a'
+PASS challenge-receipt: two consecutive Why? calls pin one base: expected 'tms-v1:ace823b074cd51d11f99c4adfa8e74753bb3f33c4400107f95e617f00b7e910a', actual 'tms-v1:ace823b074cd51d11f99c4adfa8e74753bb3f33c4400107f95e617f00b7e910a'
+PASS challenge-receipt: a refused question leaves no stale receipt: expected 'refused, no receipt', actual {'status': 'refused: cannot resolve casefile no-such-casefile.json: No such file or directory (os error 2)', 'hidden': True, 'text': ''}
+PASS challenge-receipt: the log never moved: expected True, actual 20444
+PASS genesis deep link preserves event evidence: expected {'selected': 'geo:usgs:quakes:usgs:us7000tyrc', 'rows': [['geo:usgs:quakes:usgs:us7000tyrc', 0, '2026-11-17T05:51:45.020Z']], 'seq': '0', 'asOf': '0'}, actual {'selected': 'geo:usgs:quakes:usgs:us7000tyrc', 'rows': [['geo:usgs:quakes:usgs:us7000tyrc', 0, '2026-11-17T05:51:45.020Z']], 'seq': '0', 'asOf': '0'}
+PASS genesis deep link does not write: expected 'bf13ceef919381b1f25715ec532c54e28fca5d0c371c917ce3436d2678f3f0b3', actual 'bf13ceef919381b1f25715ec532c54e28fca5d0c371c917ce3436d2678f3f0b3'
+PASS Comtrade HS edge shows evidence: expected 'ext:comtrade:hs:842240 · evidence #1', actual '→ HS_PARENT_OF ext:comtrade:hs:842240 · evidence #1 retract'
+PASS Comtrade HS console does not write: expected True, actual True
+PASS flow: proposal returns a token: expected 'a token', actual {'content_sha256': '9ac98139617d958b838e2b59e142d9b064890505319eb321a534f0ae3dc49ee8', 'note': 'nothing was written; approval is physis.flow.approve with confirm:true', 'op': 'write-file', 'preview': 'Write file “src/from-agent.txt” [ok]', 'proposal': '/tmp/wc-flow-5i9r90rf/.physis-next/proposals/5203b3eb.json', 'proposed_by': None, 'scenario': 7, 'status': 'proposed', 'target': 'src/from-agent.txt', 'target_before': {'existed': False}, 'token': '5203b3eb', 'world': {'last_seq': 20, 'observations': 20}, 'world_delta': 'unknown until execution'}
+PASS flow: the proposal is listed: expected 'one row', actual ['5203b3eb', 'proposed', 'src/from-agent.txt', 'unattributed · scenario 7', 'Approve\n          Verify', '']
+PASS flow: asked by is unattributed over an open connection: expected 'unattributed · scenario 7', actual 'unattributed · scenario 7'
+PASS flow: the scenario travels with it: expected True, actual 'unattributed · scenario 7'
+PASS flow: proposing writes nothing: expected None, actual None
+PASS flow: approval is verified, not assumed: expected 'MATCH', actual 'MATCH'
+PASS flow: verify reports divergence after a change: expected 'DIVERGED', actual 'DIVERGED'
+PASS clearance: a lower actor reads a partial world: expected 'partial world · 50 rows', actual 'connected · 50 rows · 50 subjects · 0 links · partial world: observation feed only'
+PASS clearance: a lower actor cannot write: expected '403 does not cover', actual '403 physis: actor clearance does not cover this world'
+PASS clearance: covering actor connects: expected 'connected…', actual 'connected · 100 rows · 100 subjects · 0 links · full graph: 0 objects'
+PASS clearance: rows: expected '100', actual '100'
+PASS clearance: nothing withheld when covered: expected '0', actual '0'
+PASS auth-failure: status error: expected 'error…', actual 'error: HTTP 401: physis: unknown bearer token (see .physis-next/actors.json)'
+PASS auth-failure: reports 401: expected True, actual True
+
+world-console regression: 28/28 scenarios passed
+EXIT:0
