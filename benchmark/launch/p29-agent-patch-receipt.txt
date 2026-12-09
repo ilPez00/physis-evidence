@@ -1,0 +1,14 @@
+{"patch_id":"patch:agent-timeout-bump-2","stage":"planned","at":"2026-12-09T01:44:52.411444316+00:00","note":"plan: every before pin verified against the current world"}
+{"patch_id":"patch:agent-timeout-bump-2","stage":"applied_complete","at":"2026-12-09T01:44:52.421624092+00:00","note":"all planned operations applied; verification pending"}
+{"patch_id":"patch:agent-timeout-bump-2","stage":"verified","at":"2026-12-09T01:44:52.421680960+00:00","note":"verified: every postcondition holds against the current world"}
+
+P29 agent-patch demo (2026-12-09, omo):
+- Agent A submitted with a stale observation pin → REFUSED BY NAME
+  ("plan refused: before pin for app.conf does not match the world
+  (pin 3a26…, disk 4c78…) — re-plan against the current state").
+  The file was untouched.
+- Agent B re-planned against the current state → plan/apply/verify
+  through the MCP surface → stage: verified; op 0 applied with its
+  undo transaction named as compensation.
+- The decision record (three stage rows above) is reproducible from
+  the artifact + stage log alone.
