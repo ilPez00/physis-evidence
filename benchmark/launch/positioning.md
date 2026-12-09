@@ -64,7 +64,7 @@ published. That is the anti-demo every "agentic" vendor cannot show.
 
 | Rung | What the buyer gets | The existing asset it stands on |
 |---|---|---|
-| **Reality Audit** (€1.5–3k, fixed scope) | A world model of THEIR operation from their own exports: dependency map, inconsistencies, orphaned responsibilities, opportunity list — each item with its evidence | observe → world → lens → context, the verified core loop |
+| **Reality Audit** (€1.5–3k, fixed scope — [runbook](audit-runbook.md)) | A world model of THEIR operation from their own exports: dependency map, inconsistencies, orphaned responsibilities, opportunity list — each item with its evidence | observe → world → lens → context, the verified core loop |
 | **Change Pilot** (€5–15k) | One real change, selected by the buyer, executed with preview → authorization → staged apply → re-observe → **verify**, partial-failure handled honestly | action receipts, append-only history, bounded execution, compensation-refusing rollback |
 | **Change OS** (subscription) | The loop institutionalized: drift monitoring, agent proposals through the same gate, earned autonomy levels | MCP surface, agent ecosystem, the P20 projection contract (pre-registered) |
 | **The moat** | The **Change Knowledge Graph**: three years of "what we tried, under what preconditions, what it cost, what actually happened" — a machine-readable operational memory nobody can replicate without living the same history | the append-only log is already this, row by row |
